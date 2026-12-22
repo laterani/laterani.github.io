@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <!-- Real-time Error Monitoring & Sentry -->
+    <script src="hihi-monitor.js"></script>
+    <script src="hihi-leaderboard.js" defer></script>
+
+
+    <!-- HIHI STUDY PERFORMANCE PRECONNECT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com">
+    <link rel="preconnect" href="https://tuvung-88e8d.firebaseapp.com">
+    <link rel="dns-prefetch" href="https://api.github.com">
+    <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Laterano Hub | Không Gian Học Tập, Sống Đạo &amp; Tiện Ích</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Laterano Hub">
+    <meta name="theme-color" content="#ffc72e">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    
+    <link rel="manifest" href="./manifest.webmanifest">
+    <script src="./laterano-pwa.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
+
+    <style>
+        :root, [data-theme="dark"], html.dark {
+            --bg-color: #090d16;
+            --card-bg: #131d2e;
+            --card-hover-bg: #182438;
+            --card-border: #1e293b;
+            --card-border-hover: #3b82f6;
+            --text-color: #94a3b8;
+            --heading-color: #f8fafc;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary-color: #0ea5e9;
+            --icon-box-bg: #1e293b;
+            --icon-box-color: #38bdf8;
+            --btn-card-bg: #1e293b;
+            --btn-card-hover: #3b82f6;
+            --btn-card-text: #f8fafc;
+            --heart-color: #f43f5e;
+            --nav-bg: rgba(9, 13, 22, 0.9);
+            --hero-badge-bg: rgba(59, 130, 246, 0.12);
+            --hero-badge-text: #38bdf8;
+            --hero-badge-border: rgba(56, 189, 248, 0.3);
+            --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="light"], html.light, body.light-theme {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-hover-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --card-border-hover: #2563eb;
+            --text-color: #475569;
+            --heading-color: #0f172a;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #0284c7;
+            --icon-box-bg: #f1f5f9;
+            --icon-box-color: #2563eb;
+            --btn-card-bg: #f1f5f9;
+            --btn-card-hover: #2563eb;
+            --btn-card-text: #1e293b;
+            --heart-color: #e11d48;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --hero-badge-bg: rgba(37, 99, 235, 0.08);
+            --hero-badge-text: #2563eb;
+            --hero-badge-border: rgba(37, 99, 235, 0.2);
+            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-card-hover: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* --- Hero Section: Clean & Spacious --- */
+        .hero-section {
+            padding: 3.5rem 1.5rem 2rem;
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            background: var(--hero-badge-bg);
+            color: var(--hero-badge-text);
+            border: 1px solid var(--hero-badge-border);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 800;
+            color: var(--heading-color);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            line-height: 1.6;
+            max-width: 620px;
+        }
+
+        /* --- Main Content Grid --- */
+        main.container {
+            flex: 1;
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Minimalist Cards --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--card-border-hover);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            background: var(--icon-box-bg);
+            color: var(--icon-box-color);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            border: 1px solid var(--card-border);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .card:hover .icon-box {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .btn-card {
+            align-self: flex-start;
+            background: var(--btn-card-bg);
+            color: var(--btn-card-text);
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            border: 1px solid var(--card-border);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card:hover .btn-card {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        /* --- Install Button --- */
+        .install-btn {
+            display: none;
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: background-color 0.2s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .install-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 640px) {
+            .hero-section { padding: 2rem 1rem 1.5rem; }
+            main.container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+                gap: 1.2rem;
+            }
+            .card { padding: 1.5rem; }
+        }
+
+        footer {
+            padding: 2.5rem 1.5rem;
+            color: var(--text-color);
+            font-size: 0.875rem;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            margin-top: auto;
+            background: var(--card-bg);
+        }
+
+        footer i { color: var(--heart-color); }
+
+        svg { width: 28px; height: 28px; stroke-width: 1.75; }
+    </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="hihi-global-nav-style">
+/* ==========================================================================
+   HIHI STUDY - UNIFIED SYSTEM NAVIGATION
+   ========================================================================== */
+:root {
+  --hihi-nav-h: 52px;
+  --hihi-nav-bg: rgba(15, 23, 42, 0.94);
+  --hihi-nav-border: rgba(255, 255, 255, 0.08);
+  --hihi-nav-text: #94a3b8;
+  --hihi-nav-text-hover: #f1f5f9;
+  --hihi-nav-active-bg: rgba(56, 189, 248, 0.12);
+  --hihi-nav-active-border: #38bdf8;
+  --hihi-nav-active-text: #38bdf8;
+  --hihi-modal-bg: rgba(30, 41, 59, 0.97);
+  --hihi-modal-border: rgba(255, 255, 255, 0.12);
+  --hihi-card-bg: rgba(255, 255, 255, 0.04);
+  --hihi-card-border: rgba(255, 255, 255, 0.06);
+  --hihi-card-hover: rgba(255, 255, 255, 0.08);
+  --hihi-card-text: #f1f5f9;
+  --hihi-card-desc: #94a3b8;
+}
+
+[data-theme="light"], html.light, body.light-theme {
+  --hihi-nav-bg: rgba(255, 255, 255, 0.96);
+  --hihi-nav-border: rgba(0, 0, 0, 0.08);
+  --hihi-nav-text: #64748b;
+  --hihi-nav-text-hover: #0f172a;
+  --hihi-nav-active-bg: rgba(2, 132, 199, 0.1);
+  --hihi-nav-active-border: #0284c7;
+  --hihi-nav-active-text: #0284c7;
+  --hihi-modal-bg: rgba(255, 255, 255, 0.98);
+  --hihi-modal-border: rgba(0, 0, 0, 0.1);
+  --hihi-card-bg: rgba(0, 0, 0, 0.03);
+  --hihi-card-border: rgba(0, 0, 0, 0.06);
+  --hihi-card-hover: rgba(0, 0, 0, 0.06);
+  --hihi-card-text: #0f172a;
+  --hihi-card-desc: #64748b;
+}
+
+/* Offset body so content sits cleanly below global navigation bar */
+body {
+  padding-top: var(--hihi-nav-h) !important;
+}
+
+#hihi-global-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hihi-nav-h);
+  background: var(--hihi-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--hihi-nav-border);
+  z-index: 999999;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#hihi-global-nav * {
+  box-sizing: border-box;
+}
+
+.hihi-nav-wrap {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* LEFT SECTION */
+.hihi-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.hihi-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--hihi-nav-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.hihi-icon-btn:hover {
+  background: var(--hihi-card-hover);
+  border-color: var(--hihi-nav-border);
+  color: var(--hihi-nav-text-hover);
+}
+
+.hihi-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hihi-brand-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+  flex-shrink: 0;
+}
+
+.hihi-brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #38bdf8, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hihi-nav-sep {
+  color: var(--hihi-nav-text);
+  opacity: 0.4;
+  font-size: 0.9rem;
+}
+
+.hihi-current-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--hihi-nav-active-bg);
+  color: var(--hihi-nav-active-text);
+  border: 1px solid var(--hihi-nav-active-border);
+  white-space: nowrap;
+}
+
+/* RIGHT SECTION */
+.hihi-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* APP SWITCHER MODAL OVERLAY */
+.hihi-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: calc(var(--hihi-nav-h) + 12px);
+  padding-left: 14px;
+  padding-right: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.hihi-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hihi-modal-box {
+  width: 100%;
+  max-width: min(720px, calc(100vw - 32px));
+  background: var(--hihi-modal-bg);
+  border: 1px solid var(--hihi-modal-border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transform: translateY(-10px) scale(0.97);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hihi-modal-overlay.active .hihi-modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.hihi-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hihi-nav-border);
+}
+
+.hihi-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hihi-card-text);
+}
+
+.hihi-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--hihi-nav-border);
+  color: var(--hihi-nav-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.hihi-modal-close:hover {
+  background: var(--hihi-card-hover);
+  color: var(--hihi-card-text);
+}
+
+.hihi-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  #hihiScriptsModalOverlay .hihi-modal-box {
+    max-width: min(920px, calc(100vw - 32px));
+  }
+  #hihiScriptsModalOverlay .hihi-modal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hihi-grid-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--hihi-card-bg);
+  border: 1px solid var(--hihi-card-border);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hihi-grid-card:hover {
+  background: var(--hihi-card-hover);
+  border-color: var(--hihi-nav-active-border);
+  transform: translateY(-2px);
+}
+
+.hihi-grid-card.current {
+  border-color: var(--hihi-nav-active-border);
+  background: var(--hihi-nav-active-bg);
+}
+
+.hihi-grid-card.current::after {
+  content: "ĐANG MỞ";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--hihi-nav-active-text);
+  letter-spacing: 0.5px;
+}
+
+.hihi-grid-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.hihi-grid-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--hihi-card-hover) !important;
+  color: var(--hihi-nav-active-text) !important;
+  border: 1px solid var(--hihi-card-border) !important;
+  transition: all 0.2s ease;
+}
+
+.hihi-grid-card:hover .hihi-grid-icon {
+  background: var(--hihi-nav-active-border) !important;
+  color: #ffffff !important;
+}
+
+.hihi-icon-home,
+.hihi-icon-tuvung,
+.hihi-icon-chinhta,
+.hihi-icon-dich,
+.hihi-icon-note,
+.hihi-icon-bamhuyet,
+.hihi-icon-rosa {
+  background: var(--hihi-card-hover) !important;
+  color: var(--hihi-nav-active-text) !important;
+  border: 1px solid var(--hihi-card-border) !important;
+}
+
+.hihi-grid-card:hover .hihi-icon-home,
+.hihi-grid-card:hover .hihi-icon-tuvung,
+.hihi-grid-card:hover .hihi-icon-chinhta,
+.hihi-grid-card:hover .hihi-icon-dich,
+.hihi-grid-card:hover .hihi-icon-note,
+.hihi-grid-card:hover .hihi-icon-bamhuyet,
+.hihi-grid-card:hover .hihi-icon-rosa {
+  background: var(--hihi-nav-active-border) !important;
+  color: #ffffff !important;
+}
+
+.hihi-grid-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hihi-grid-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hihi-card-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hihi-grid-desc {
+  font-size: 0.72rem;
+  color: var(--hihi-card-desc);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+@media (max-width: 480px) {
+  .hihi-modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* === HIHI SHARED SYSTEM (AUTH, LEADERBOARD, ADMIN STUDIO) === */
+.hihi-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--hihi-nav-text-hover, #f1f5f9);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.hihi-auth-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  color: #38bdf8;
+}
+[data-theme="light"] .hihi-auth-btn, html.light .hihi-auth-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #0f172a;
+}
+.hihi-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.hihi-user-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+[data-theme="light"] .hihi-user-pill, html.light .hihi-user-pill {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.hihi-user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #3b82f6;
+}
+.hihi-user-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hihi-nav-text-hover, #f1f5f9);
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-theme="light"] .hihi-user-name, html.light .hihi-user-name {
+  color: #0f172a;
+}
+.hihi-admin-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+/* User Dropdown */
+.hihi-user-dropdown {
+  position: fixed;
+  top: calc(var(--hihi-nav-h, 52px) + 6px);
+  right: 14px;
+  width: 270px;
+  background: var(--hihi-modal-bg, rgba(30, 41, 59, 0.98));
+  border: 1px solid var(--hihi-modal-border, rgba(255, 255, 255, 0.12));
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000001;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+.hihi-user-dropdown.active {
+  display: flex;
+}
+[data-theme="light"] .hihi-user-dropdown, html.light .hihi-user-dropdown {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+.hihi-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+[data-theme="light"] .hihi-dropdown-header, html.light .hihi-dropdown-header {
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+.hihi-dropdown-scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(255,255,255,0.03);
+  padding: 8px;
+  border-radius: 10px;
+  text-align: center;
+}
+[data-theme="light"] .hihi-dropdown-scores, html.light .hihi-dropdown-scores {
+  background: rgba(0,0,0,0.02);
+}
+.hihi-score-item .score-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+.hihi-score-item .score-lbl {
+  font-size: 0.65rem;
+  color: var(--hihi-nav-text, #94a3b8);
+}
+.hihi-dropdown-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hihi-dropdown-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--hihi-card-text, #f1f5f9);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.hihi-dropdown-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: #38bdf8;
+}
+[data-theme="light"] .hihi-dropdown-btn, html.light .hihi-dropdown-btn {
+  background: rgba(0,0,0,0.03);
+  border-color: rgba(0,0,0,0.06);
+  color: #0f172a;
+}
+.hihi-dropdown-btn.admin-btn {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(180, 83, 9, 0.15));
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #fbbf24;
+}
+.hihi-dropdown-btn.logout-btn {
+  color: #ef4444;
+}
+.hihi-dropdown-btn.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* LEADERBOARD MODAL & ADMIN MODAL (Full Popups) */
+.hihi-suite-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 1000005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+.hihi-suite-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hihi-suite-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  background: var(--hihi-modal-bg, rgba(30, 41, 59, 0.98));
+  border: 1px solid var(--hihi-modal-border, rgba(255, 255, 255, 0.14));
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+[data-theme="light"] .hihi-suite-modal, html.light .hihi-suite-modal {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+.hihi-suite-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+[data-theme="light"] .hihi-suite-modal-header, html.light .hihi-suite-modal-header {
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+.hihi-suite-modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hihi-card-text, #f1f5f9);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+[data-theme="light"] .hihi-suite-modal-title, html.light .hihi-suite-modal-title {
+  color: #0f172a;
+}
+.hihi-suite-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--hihi-nav-text, #94a3b8);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.hihi-suite-modal-close:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+.hihi-suite-modal-body {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+/* HiHi Topic Picker Language Filter Pills */
+.hihi-topic-lang-pill {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: var(--hihi-nav-text, #94a3b8);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+[data-theme="light"] .hihi-topic-lang-pill, html.light .hihi-topic-lang-pill {
+  border-color: rgba(0,0,0,0.1);
+  background: rgba(0,0,0,0.04);
+  color: #475569;
+}
+.hihi-topic-lang-pill:hover {
+  background: rgba(56,189,248,0.15);
+  border-color: rgba(56,189,248,0.4);
+  color: #38bdf8;
+}
+.hihi-topic-lang-pill.active {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 2px 8px rgba(56,189,248,0.3);
+}
+
+/* Leaderboard Specific Styles */
+
+/* HiHi Leaderboard Period & Month Filters */
+.hihi-lb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.hihi-lb-pill-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px;
+  border-radius: 8px;
+  gap: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hihi-lb-period-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--hihi-nav-text, #94a3b8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.hihi-lb-period-btn.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+.hihi-lb-select {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--hihi-card-text, #f1f5f9);
+  font-size: 0.78rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+[data-theme="light"] .hihi-lb-filter-row {
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+[data-theme="light"] .hihi-lb-pill-group {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .hihi-lb-period-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+}
+[data-theme="light"] .hihi-lb-select {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.hihi-lb-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+.hihi-lb-tab {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--hihi-nav-text, #94a3b8);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.hihi-lb-tab.active {
+  background: var(--hihi-nav-active-bg, rgba(56, 189, 248, 0.12));
+  color: var(--hihi-nav-active-text, #38bdf8);
+}
+.hihi-lb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hihi-lb-table th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--hihi-nav-text, #94a3b8);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hihi-lb-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.85rem;
+  color: var(--hihi-card-text, #f1f5f9);
+}
+[data-theme="light"] .hihi-lb-table td, html.light .hihi-lb-table td {
+  color: #0f172a;
+}
+.hihi-lb-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hihi-lb-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3b82f6;
+  object-fit: cover;
+}
+.hihi-lb-rank {
+  font-weight: 700;
+  width: 30px;
+}
+.hihi-lb-rank.rank-1 { color: #f59e0b; font-size: 1.1rem; }
+.hihi-lb-rank.rank-2 { color: #94a3b8; font-size: 1rem; }
+.hihi-lb-rank.rank-3 { color: #d97706; font-size: 0.95rem; }
+
+/* Admin Studio Specific Styles */
+.hihi-admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hihi-admin-input, .hihi-admin-textarea, .hihi-admin-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--hihi-card-text, #f1f5f9);
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+}
+.hihi-admin-input:focus, .hihi-admin-textarea:focus {
+  border-color: #f59e0b;
+}
+[data-theme="light"] .hihi-admin-input, [data-theme="light"] .hihi-admin-textarea {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+.hihi-admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hihi-admin-tab-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: var(--hihi-nav-text, #94a3b8);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.hihi-admin-tab-btn.active {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+.hihi-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+.hihi-preview-table th {
+  background: rgba(255,255,255,0.05);
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.hihi-preview-table td {
+  padding: 6px 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.hihi-admin-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.hihi-btn-primary {
+  padding: 8px 16px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s;
+}
+.hihi-btn-secondary {
+  padding: 8px 16px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--hihi-card-text, #f1f5f9);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+[data-theme="light"] .hihi-btn-secondary {
+  background: rgba(0,0,0,0.05);
+  border-color: rgba(0,0,0,0.1);
+  color: #0f172a;
+}
+</style>
+    
+
+    <!-- PHIQUIZ NEO-BRUTALISM FONTS & STYLES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="hihi-phiquiz.css">
+    <script>
+    if (document.fonts) {
+      document.fonts.ready.then(function() {
+        document.documentElement.classList.add('fonts-loaded');
+      });
+    } else {
+      document.documentElement.classList.add('fonts-loaded');
+    }
+    const params = new URLSearchParams(location.search);
+    const ambientDisabled = params.get('intro') === '0';
+    const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone = /Android.*Mobile|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent)
+               || matchMedia('(max-width: 767px)').matches
+               || matchMedia('(max-width: 1023px) and (pointer: coarse)').matches;
+    window.__phiquizIntroDisabledOnMobile = phone;
+    window.__phiquizHubAmbientAllowed = !phone && !ambientDisabled && !reduced;
+    </script>
+
+<style id="hub-progressive-reveal-style">
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hubSmoothReveal {
+    0% {
+      opacity: 0.01;
+      transform: translate3d(0, 14px, 0) scale(0.99);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+  .hub-entrance-active .phiquiz-hero > :first-child {
+    animation: hubSmoothReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    will-change: transform, opacity;
+  }
+  .hub-entrance-active .phiquiz-hero > :nth-child(2) {
+    animation: hubSmoothReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) 60ms backwards;
+    will-change: transform, opacity;
+  }
+  .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card {
+    --hub-stagger-step: 55ms;
+    --hub-stagger-base: 50ms;
+    animation: hubSmoothReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    will-change: transform, opacity;
+  }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card {
+      animation-delay: calc(var(--hub-stagger-base) + sibling-index() * var(--hub-stagger-step));
+    }
+  }
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(1) { animation-delay: 105ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(2) { animation-delay: 160ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(3) { animation-delay: 215ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(4) { animation-delay: 270ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(5) { animation-delay: 325ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(6) { animation-delay: 380ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(7) { animation-delay: 435ms; }
+    .hub-entrance-active .phiquiz-cards-grid > .phiquiz-card:nth-child(8) { animation-delay: 490ms; }
+  }
+  .hub-entrance-active footer {
+    animation: hubSmoothReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) 420ms backwards;
+  }
+}
+</style>
+
+<style id="hub-no-sidebar-style">
+  body {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+  aside.phiquiz-sidebar, .phiquiz-sidebar {
+    display: none !important;
+  }
+</style>
+</head>
+<body> 
+<div class="phiquiz-app-top-bar" style="background-color:#ffc72e;"></div>
+
+
+
+<!-- ==========================================================================
+     HUB PROGRESSIVE ENTRANCE CLEANUP & DEFERRED AMBIENT FLOCK
+     ========================================================================== -->
+<script>
+(function() {
+  function finishHubEntrance() {
+    var mainEl = document.getElementById('hubMainContainer');
+    if (mainEl) mainEl.classList.remove('hub-entrance-active');
+  }
+
+  function scheduleAmbientFlock() {
+    if (!window.__phiquizHubAmbientAllowed) return;
+    var loadScript = function() {
+      if (document.getElementById('phiquiz-swarm-rebuild-script')) return;
+      var s = document.createElement('script');
+      s.id = 'phiquiz-swarm-rebuild-script';
+      s.src = './swarm-rebuild.js';
+      s.async = true;
+      s.addEventListener('load', function() {
+        if (window.__swarmRebuild) {
+          window.__swarmRebuild.setAmbient(true);
+        }
+      });
+      document.head.appendChild(s);
+    };
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(loadScript, { timeout: 1200 });
+    } else {
+      setTimeout(loadScript, 150);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    var mainEl = document.getElementById('hubMainContainer');
+    if (!mainEl) return;
+    var rawAnims = typeof mainEl.getAnimations === 'function' ? mainEl.getAnimations({ subtree: true }) : [];
+    var anims = rawAnims.filter(function(a) { return a.animationName === 'hubSmoothReveal'; });
+    if (anims.length === 0) {
+      finishHubEntrance();
+    } else {
+      Promise.all(anims.map(function(a) { return a.finished.catch(function() {}); })).then(finishHubEntrance);
+    }
+    setTimeout(finishHubEntrance, 950);
+  });
+
+  window.addEventListener('load', function() {
+    setTimeout(scheduleAmbientFlock, 750);
+  });
+})();
+</script>
+
+<!-- ==========================================================================
+     HEADER TOP BAR
+     ========================================================================== -->
+<header id="hihi-global-nav" style="border-bottom:2.5px solid var(--color-ink);background:var(--color-surface);position:sticky;top:0;z-index:900;">
+  <div style="max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="btn-phiquiz sm tone-surface" onclick="toggleHiHiSysMenu(event)" title="Danh sách ứng dụng Laterano (App Launcher)" style="width:42px;height:42px;padding:0;border-radius:var(--radius-xl);box-shadow:var(--shadow-hard-xs);">
+        <span class="msr">apps</span>
+      </button>
+      <a href="https://laterani.github.io/" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--color-ink);">
+        <img src="./icons/icon.svg" alt="Laterano Hub Logo" width="36" height="36" style="display:block;border-radius:10px;border:2px solid var(--color-ink);box-shadow:var(--shadow-hard-xs);background:#0f172a;">
+        <span style="font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;">Laterano Hub</span>
+      </a>
+    </div>
+
+    <!-- Search Input -->
+    <div class="phiquiz-search-wrap" style="flex:1;max-width:28rem;">
+      <span class="msr">search</span>
+      <input type="text" id="hihiHeroSearchInput" class="phiquiz-search-input" placeholder="Tìm ứng dụng, cầu nguyện, tiện ích..." aria-label="Tìm kiếm ứng dụng và tiện ích">
+    </div>
+
+    <!-- Header Actions -->
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="btn-phiquiz sm tone-surface" onclick="toggleHiHiSysTheme()" title="Chuyển chế độ Sáng / Tối" style="width:42px;height:42px;padding:0;border-radius:var(--radius-xl);box-shadow:var(--shadow-hard-xs);">
+        <svg id="hihiSysMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="hihiSysSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+
+      <button class="btn-phiquiz sm tone-yellow" onclick="window.hihiOpenLeaderboard()" title="Bảng Xếp Hạng Toàn Hệ Sinh Thái" style="border-radius:var(--radius-full);padding:8px 14px;box-shadow:var(--shadow-hard-xs);font-size:0.75rem;">
+        <span class="msr msr-filled" style="font-size:18px;">emoji_events</span>
+        <span style="font-weight:800;">Bảng Vàng</span>
+      </button>
+
+      <button id="pwa-install-btn" class="btn-phiquiz sm tone-cyan" type="button" style="border-radius:var(--radius-full);padding:8px 14px;box-shadow:var(--shadow-hard-xs);font-size:0.75rem;" title="Tạo App Web / Cài đặt ứng dụng">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/>
+        </svg>
+        <span class="pwa-btn-label" style="font-weight:800;">Tạo App Web</span>
+      </button>
+
+      <button id="hihiSysAuthBtn" class="hihi-auth-btn" onclick="hihiAuthLogin()" title="Đăng nhập Google">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+        <span>Đăng nhập</span>
+      </button>
+
+      <div id="hihiUserPill" class="hihi-user-pill" style="display:none;" onclick="toggleHiHiUserMenu(event)">
+        <img id="hihiUserAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E" class="hihi-user-avatar" alt="Avatar">
+        <span id="hihiUserName" class="hihi-user-name" style="font-weight:800;font-size:0.8125rem;">Học viên</span>
+        <span id="hihiAdminBadge" class="hihi-admin-tag" style="display:none;">ADMIN</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     MAIN CONTENT WRAPPER (PHIQUIZ HERO + CARDS GRID)
+     ========================================================================== -->
+<div class="phiquiz-main-container hub-entrance-active" id="hubMainContainer">
+
+  <!-- HERO SECTION 2 CỘT -->
+  <section class="phiquiz-hero">
+    <!-- Cột trái: Badge, Tiêu đề, Mô tả, Nút CTA -->
+    <div>
+      <div class="phiquiz-hero-badge">
+        <span class="phiquiz-hero-badge-icon">
+          <span class="msr msr-filled">wb_sunny</span>
+        </span>
+        Đồng hành mỗi ngày
+      </div>
+      <h1>Hôm nay bạn cần gì? <span style="display:inline-block;animation:wiggle 2.8s ease-in-out infinite;transform-origin:70% 70%;">👋</span></h1>
+      <p>Mở nhanh toàn bộ 9 công cụ học ngoại ngữ, lưu ghi chú, cầu nguyện Công giáo và tiện ích cá nhân.</p>
+      <div class="phiquiz-hero-actions" id="hihiHeroAuthActions">
+        <button id="hihiHeroLoginBtn" class="btn-phiquiz sm tone-yellow" onclick="hihiAuthLogin()">
+          <span class="msr msr-filled">login</span>
+          Đăng nhập ngay
+        </button>
+        <a id="hihiHeroExploreBtn" href="#hihiCardsContainer" class="btn-phiquiz sm tone-cyan" style="text-decoration:none;">
+          <span class="msr msr-filled">rocket_launch</span>
+          Khám phá ứng dụng
+        </a>
+      </div>
+    </div>
+
+    <!-- Cột phải: Thẻ tóm tắt các nhóm ứng dụng trong hệ sinh thái -->
+    <div class="phiquiz-card" style="cursor:default;">
+      <div class="phiquiz-card-strip phiquiz-strip-green"></div>
+      <div class="phiquiz-card-body" style="padding:20px;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="phiquiz-card-icon-box" style="width:40px;height:40px;min-width:40px;background:var(--color-green);">
+            <span class="msr msr-filled">apps</span>
+          </div>
+          <div>
+            <div style="font-size:0.875rem;font-weight:800;">Không Gian Laterano Hub</div>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--color-muted);">Học tập • Sống đạo • Tiện ích</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.75rem;font-weight:700;color:var(--color-ink);">
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--color-surface2);border:1.5px solid var(--color-ink);border-radius:10px;">
+            <span class="phiquiz-check-circle">✓</span>
+            <span>Ngoại ngữ: Từ vựng, Chính tả &amp; Dịch</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--color-surface2);border:1.5px solid var(--color-ink);border-radius:10px;">
+            <span class="phiquiz-check-circle">✓</span>
+            <span>Công giáo: Kinh Mân Côi &amp; Lịch 2027</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--color-surface2);border:1.5px solid var(--color-ink);border-radius:10px;">
+            <span class="phiquiz-check-circle">✓</span>
+            <span>Tiện ích: Ghi chú, Bấm huyệt &amp; AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LƯỚI THẺ ỨNG DỤNG (APPS & UTILITIES GRID) -->
+  <main class="phiquiz-cards-grid" id="hihiCardsContainer">
+
+    <!-- THẺ 1: LUYỆN TỪ VỰNG -->
+    <a href="https://laterani.github.io/tuvung/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-cyan"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Luyện Từ Vựng</div>
+            <div class="phiquiz-card-desc">Ôn từ vựng tiếng Anh &amp; tiếng Indonesia bằng flashcard SRS, nghe thụ động và phát âm bản xứ.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-cyan);">
+            <span class="msr msr-filled">menu_book</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>3.500+ từ</span>
+          </div>
+          <span class="phiquiz-badge-code badge-cyan">📚 TỪ VỰNG</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Bắt đầu học</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 2: LUYỆN CHÍNH TẢ -->
+    <a href="https://laterani.github.io/chinhta/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-orange"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Luyện Chính Tả</div>
+            <div class="phiquiz-card-desc">Nghe âm thanh và gõ lại từng câu hoặc đoạn văn để kiểm tra chính tả.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-orange);">
+            <span class="msr msr-filled">edit_note</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>1.200+ câu</span>
+          </div>
+          <span class="phiquiz-badge-code badge-orange">✍️ CHÍNH TẢ</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Bắt đầu học</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 3: LUYỆN DỊCH -->
+    <a href="https://laterani.github.io/dich/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-yellow-deep"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Luyện Dịch</div>
+            <div class="phiquiz-card-desc">Luyện dịch câu song ngữ và xem AI chấm, sửa lỗi ngữ pháp từng câu.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-yellow-deep);">
+            <span class="msr msr-filled">translate</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>850+ bài</span>
+          </div>
+          <span class="phiquiz-badge-code badge-yellow">📖 LUYỆN DỊCH</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Bắt đầu học</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 4: KHO LƯU GHI CHÚ -->
+    <a href="https://laterani.github.io/note/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-green"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Kho Lưu Ghi Chú</div>
+            <div class="phiquiz-card-desc">Tạo, lưu ghi chú, ảnh và tài liệu theo thư mục; hỗ trợ khóa mật khẩu và chia sẻ link.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-green);">
+            <span class="msr msr-filled">bookmark</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>Kho lưu trữ</span>
+          </div>
+          <span class="phiquiz-badge-code badge-green">🔖 KHO LƯU</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Truy cập kho lưu</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 5: BẤM HUYỆT TRỊ LIỆU -->
+    <a href="https://laterani.github.io/bamhuyet/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-purple"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Bấm Huyệt Trị Liệu</div>
+            <div class="phiquiz-card-desc">Tra cứu vị trí huyệt đạo, công dụng và hướng dẫn cách bấm huyệt.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-cyan);">
+            <span class="msr msr-filled">healing</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>120+ huyệt</span>
+          </div>
+          <span class="phiquiz-badge-code badge-purple">💆 BẤM HUYỆT</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Khám phá ngay</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 6: LẦN HẠT MÂN CÔI (LIÊN KẾT ĐẾN ROSA) -->
+    <a href="https://laterani.github.io/rosa/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-pink"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Lần Hạt Mân Côi</div>
+            <div class="phiquiz-card-desc">Lần hạt và nghe đọc kinh theo 4 mùa Vui, Sáng, Thương, Mừng (20 mầu nhiệm Mân Côi).</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-orange);">
+            <span class="msr msr-filled">church</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>20 mầu nhiệm</span>
+          </div>
+          <span class="phiquiz-badge-code badge-pink">📿 LẦN HẠT ROSA</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Vào cầu nguyện</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 7: LỊCH PHỤNG VỤ & LỜI CHÚA CAPUCHIN VN 2027 -->
+    <a href="https://laterani.github.io/lich/" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-orange"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Lịch Capuchin VN 2027</div>
+            <div class="phiquiz-card-desc">Xem lịch Phụng Vụ, ngày lễ Dòng Capuchin, đọc Lời Chúa và suy niệm mỗi ngày.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-orange);">
+            <span class="msr msr-filled">calendar_month</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">auto_stories</span>
+            <span>365 ngày • Lời Chúa</span>
+          </div>
+          <span class="phiquiz-badge-code badge-orange">📅 LỊCH &amp; LỜI CHÚA</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Xem lịch hôm nay</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 7: KHO USERSCRIPTS & TIỆN ÍCH -->
+    <a href="#userscripts" onclick="openHiHiScriptsModal(event); return false;" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-yellow-deep"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Kho Userscripts &amp; Tiện Ích</div>
+            <div class="phiquiz-card-desc">Cài các script hỗ trợ dịch AI, phát âm và lưu nhanh trang web vào Notes.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-yellow-deep);">
+            <span class="msr msr-filled">extension</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">quiz</span>
+            <span>5 tiện ích</span>
+          </div>
+          <span class="phiquiz-badge-code badge-yellow">⚙️ TIỆN ÍCH</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Khám phá Script</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- THẺ 8: LATE MEDIA - THUYẾT MINH VIDEO AI -->
+    <a href="https://github.com/laterani/Late-media" target="_blank" rel="noopener noreferrer" class="phiquiz-card">
+      <div class="phiquiz-card-strip phiquiz-strip-indigo"></div>
+      <div class="phiquiz-card-body">
+        <div class="phiquiz-card-header">
+          <div>
+            <div class="phiquiz-card-title">Late Media — Thuyết Minh AI</div>
+            <div class="phiquiz-card-desc">Phát video, tự động dịch phụ đề bằng AI và đọc thuyết minh tiếng Việt offline trên Windows.</div>
+          </div>
+          <div class="phiquiz-card-icon-box" style="background:var(--color-indigo, #6366f1);color:#fff;">
+            <span class="msr msr-filled">smart_display</span>
+          </div>
+        </div>
+        <div class="phiquiz-card-meta">
+          <div class="meta-item">
+            <span class="msr" style="font-size:16px;">desktop_windows</span>
+            <span>Windows 10/11</span>
+          </div>
+          <span class="phiquiz-badge-code badge-indigo">🎬 LATE MEDIA</span>
+        </div>
+        <div class="phiquiz-card-btn">
+          <span>Xem dự án &amp; Tải về</span>
+          <span class="msr" style="font-size:18px;">arrow_forward</span>
+        </div>
+      </div>
+    </a>
+
+  </main>
+
+  <!-- PHIQUIZ FOOTER -->
+  <footer class="hihi-site-footer" style="margin-top:60px;width:100%;max-width:100%;">
+    <span>&copy; 2025 Laterano Hub. Được phát triển với</span>
+    <span class="hihi-heart-icon" aria-label="trái tim" role="img">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </span>
+    <span>bởi Xuân Hải</span>
+  </footer>
+
+</div><!-- /.phiquiz-main-container -->
+
+<!-- HIHI SHARED USER DROPDOWN -->
+<div id="hihiUserDropdown" class="hihi-user-dropdown" onclick="event.stopPropagation()">
+  <div class="hihi-dropdown-header">
+    <img id="hihiDropAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E" class="hihi-user-avatar" alt="Avatar">
+    <div style="min-width:0;">
+      <div id="hihiDropName" style="font-weight:800;font-size:0.88rem;color:var(--color-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Khách</div>
+      <div id="hihiDropEmail" style="font-size:0.72rem;color:var(--color-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chưa đăng nhập</div>
+    </div>
+  </div>
+  <div class="hihi-dropdown-scores">
+    <div class="hihi-score-item">
+      <div id="hihiScoreTotal" class="score-val">0</div>
+      <div class="score-lbl">🏆 Tổng điểm</div>
+    </div>
+    <div class="hihi-score-item">
+      <div id="hihiScoreVocab" class="score-val">0</div>
+      <div class="score-lbl">📚 Từ Vựng</div>
+    </div>
+    <div class="hihi-score-item">
+      <div id="hihiScoreSpell" class="score-val">0</div>
+      <div class="score-lbl">✍️ Chính Tả</div>
+    </div>
+  </div>
+  <div class="hihi-dropdown-actions">
+    <button class="hihi-dropdown-btn" onclick="hihiOpenLeaderboard()"><i class="fas fa-trophy" style="color:#f59e0b;"></i> Bảng Xếp Hạng Chung</button>
+    <button id="hihiAdminStudioBtn" class="hihi-dropdown-btn admin-btn" style="display:none;" onclick="hihiOpenAdminStudio()"><i class="fas fa-bolt"></i> Admin Memrise Studio</button>
+    <button class="hihi-dropdown-btn logout-btn" onclick="hihiAuthLogout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+  </div>
+</div>
+
+<!-- HIHI MEMRISE ADMIN STUDIO MODAL -->
+<div id="hihiAdminModal" class="hihi-suite-modal-backdrop" onclick="hihiCloseAdminStudio(event)">
+  <div class="hihi-suite-modal" style="max-width:760px;" onclick="event.stopPropagation()">
+    <div class="hihi-suite-modal-header">
+      <div class="hihi-suite-modal-title">
+        <i class="fas fa-bolt" style="color:#f59e0b;"></i>
+        <span>Laterano Admin Studio — Quản Trị Từ Vựng</span>
+      </div>
+      <button class="hihi-suite-modal-close" onclick="hihiCloseAdminStudio()">&times;</button>
+    </div>
+    <div class="hihi-suite-modal-body">
+      <!-- TOPIC NAME & MULTI-LANGUAGE SELECTOR -->
+      <div class="hihi-admin-section" style="display:grid;grid-template-columns:1fr 210px;gap:12px;align-items:end;margin-bottom:12px;">
+        <div>
+          <label style="font-size:0.85rem;font-weight:700;color:var(--color-ink);display:block;margin-bottom:4px;">Tên Chủ Đề (Topic Name) *:</label>
+          <input type="text" id="hihiTopicNameInput" class="hihi-admin-input" placeholder="Ví dụ: 100 Từ vựng Công nghệ, JLPT N5, HSK 3, Du lịch...">
+        </div>
+        <div>
+          <label style="font-size:0.85rem;font-weight:700;color:var(--color-ink);display:block;margin-bottom:4px;">Ngôn Ngữ Học (Language):</label>
+          <select id="hihiTopicLangSelect" class="hihi-admin-input" style="cursor:pointer;padding:8px 10px;background:rgba(15,23,42,0.9);color:#f1f5f9;border:1px solid rgba(255,255,255,0.15);" onchange="hihiOnAdminLangChange(this.value)">
+            <option value="en">🇺🇸 Tiếng Anh (English)</option>
+            <option value="id">🇮🇩 Tiếng Indo (Bahasa)</option>
+            <option value="ja">🇯🇵 Tiếng Nhật (Japanese)</option>
+            <option value="ko">🇰🇷 Tiếng Hàn (Korean)</option>
+            <option value="zh">🇨🇳 Tiếng Trung (Chinese)</option>
+            <option value="fr">🇫🇷 Tiếng Pháp (French)</option>
+            <option value="de">🇩🇪 Tiếng Đức (German)</option>
+            <option value="es">🇪🇸 Tiếng TBN (Spanish)</option>
+            <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="hihi-admin-tabs">
+        <button id="hihiTabSingleBtn" class="hihi-admin-tab-btn active" onclick="hihiSwitchAdminTab('single')"><i class="fas fa-plus-circle"></i> Thêm từng từ</button>
+        <button id="hihiTabBulkBtn" class="hihi-admin-tab-btn" onclick="hihiSwitchAdminTab('bulk')"><i class="fas fa-paste"></i> Nhập hàng loạt (Memrise / Excel)</button>
+        <button id="hihiTabManageBtn" class="hihi-admin-tab-btn" onclick="hihiSwitchAdminTab('manage')"><i class="fas fa-folder-open"></i> Danh sách chủ đề</button>
+      </div>
+
+      <!-- TAB 1: SINGLE ADD -->
+      <div id="hihiAdminTabSingle">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div>
+            <label id="hihiWordInputLabel" style="font-size:0.75rem;color:var(--hihi-nav-text,#94a3b8);display:block;margin-bottom:3px;">Từ vựng Tiếng Anh (Word) *:</label>
+            <input type="text" id="hihiSingleWord" class="hihi-admin-input" placeholder="e.g. meticulous">
+          </div>
+          <div>
+            <label id="hihiMeaningInputLabel" style="font-size:0.75rem;color:var(--hihi-nav-text,#94a3b8);display:block;margin-bottom:3px;">Nghĩa Tiếng Việt *:</label>
+            <input type="text" id="hihiSingleMeaning" class="hihi-admin-input" placeholder="e.g. tỉ mỉ, cẩn thận">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <div>
+            <label id="hihiIPAInputLabel" style="font-size:0.75rem;color:var(--hihi-nav-text,#94a3b8);display:block;margin-bottom:3px;">Phiên âm (IPA):</label>
+            <input type="text" id="hihiSingleIPA" class="hihi-admin-input" placeholder="e.g. /məˈtɪk.jə.ləs/">
+          </div>
+          <div>
+            <label id="hihiExampleInputLabel" style="font-size:0.75rem;color:var(--hihi-nav-text,#94a3b8);display:block;margin-bottom:3px;">Câu ví dụ (Example):</label>
+            <input type="text" id="hihiSingleExample" class="hihi-admin-input" placeholder="e.g. He is meticulous about his work.">
+          </div>
+        </div>
+        <button class="hihi-btn-secondary" onclick="hihiAddSingleWord()"><i class="fas fa-plus"></i> Thêm từ này vào danh sách</button>
+      </div>
+
+      <!-- TAB 2: BULK IMPORT (MEMRISE STYLE) -->
+      <div id="hihiAdminTabBulk" style="display:none;">
+        <p id="hihiBulkHint" style="font-size:0.78rem;color:var(--hihi-nav-text,#94a3b8);margin-bottom:8px;">
+          💡 <strong>Nhập siêu tốc kiểu Memrise:</strong> Sao chép bảng từ Excel / Google Sheets / Memrise rồi dán thẳng vào ô dưới (Hỗ trợ phân cách bằng <strong>Tab, Dấu gạch ngang -, Dấu hai chấm : hoặc Phẩy CSV</strong>):
+        </p>
+        <textarea id="hihiBulkTextarea" class="hihi-admin-textarea" rows="6" oninput="hihiParseBulkInput()" placeholder="Ví dụ dán từ Excel / Google Sheets:&#10;meticulous	tỉ mỉ, cẩn thận	/məˈtɪk.jə.ləs/	He is meticulous about his work.&#10;resilient	kiên cường, bất khuất	/rɪˈzɪl.jənt/	Children are very resilient.&#10;&#10;Hoặc dán dạng văn bản đơn giản:&#10;hello - xin chào&#10;world : thế giới"></textarea>
+      </div>
+
+      <!-- TAB 3: MANAGE TOPICS -->
+      <div id="hihiAdminTabManage" style="display:none;">
+        <div id="hihiManageTopicList" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding-right:4px;">
+          <div style="color:var(--hihi-nav-text,#94a3b8);text-align:center;padding:20px;">Đang tải danh sách chủ đề đã tạo...</div>
+        </div>
+      </div>
+
+      <!-- PREVIEW TABLE FOR CURRENT TOPIC -->
+      <div id="hihiTopicPreviewWrap" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--color-ink);">Danh sách từ vựng (<span id="hihiWordCount">0</span> từ):</span>
+          <button class="hihi-btn-secondary" style="padding:4px 8px;font-size:0.75rem;" onclick="hihiClearWordList()"><i class="fas fa-trash"></i> Xóa tất cả</button>
+        </div>
+        <div style="max-height:220px;overflow-y:auto;">
+          <table class="hihi-preview-table" style="width:100%;">
+            <thead>
+              <tr>
+                <th style="width:30px;">#</th>
+                <th id="hihiThWord">Từ vựng (Word)</th>
+                <th id="hihiThMeaning">Nghĩa (Tiếng Việt)</th>
+                <th id="hihiThIPA">Phiên âm</th>
+                <th>Ví dụ</th>
+                <th style="width:40px;"></th>
+              </tr>
+            </thead>
+            <tbody id="hihiWordTableBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--hihi-nav-text,#94a3b8);padding:14px;">Chưa có từ nào. Hãy thêm từ hoặc dán danh sách hàng loạt ở trên.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hihi-admin-btn-row">
+          <button class="hihi-btn-primary" onclick="hihiSaveTopicToFirebase()"><i class="fas fa-cloud-upload-alt"></i> Lưu vào Hệ Thống (Firebase)</button>
+          <button class="hihi-btn-secondary" onclick="hihiDownloadTopicJSON()"><i class="fas fa-download"></i> Tải file JSON (Chuẩn GitHub)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HIHI SHARED TOPIC PICKER (Dùng cho Chính Tả & Luyện Dịch) -->
+<div id="hihiTopicPickerModal" class="hihi-suite-modal-backdrop" onclick="hihiCloseTopicPicker(event)">
+  <div class="hihi-suite-modal" style="max-width:580px;" onclick="event.stopPropagation()">
+    <div class="hihi-suite-modal-header">
+      <div class="hihi-suite-modal-title">
+        <i class="fas fa-book-open" style="color:#38bdf8;"></i>
+        <span>Chọn Chủ Đề Từ Vựng Chung (GitHub)</span>
+      </div>
+      <button class="hihi-suite-modal-close" onclick="hihiCloseTopicPicker()">&times;</button>
+    </div>
+    <div class="hihi-suite-modal-body">
+      <p style="font-size:0.8rem;color:var(--hihi-nav-text,#94a3b8);margin-bottom:10px;">
+        Chọn chủ đề từ kho dữ liệu dùng chung (hoặc lọc theo ngôn ngữ bạn đang học):
+      </p>
+
+      <!-- THANH LỌC NGÔN NGỮ CHỦ ĐỀ -->
+      <div id="hihiTopicLangFilterBar" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:thin;">
+        <button type="button" class="hihi-topic-lang-pill active" data-lang="all" onclick="hihiSetTopicPickerLang('all', this)">Tất cả</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="en" onclick="hihiSetTopicPickerLang('en', this)">🇺🇸 Tiếng Anh</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="id" onclick="hihiSetTopicPickerLang('id', this)">🇮🇩 Tiếng Indo</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="ja" onclick="hihiSetTopicPickerLang('ja', this)">🇯🇵 Tiếng Nhật</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="ko" onclick="hihiSetTopicPickerLang('ko', this)">🇰🇷 Tiếng Hàn</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="zh" onclick="hihiSetTopicPickerLang('zh', this)">🇨🇳 Tiếng Trung</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="fr" onclick="hihiSetTopicPickerLang('fr', this)">🇫🇷 Tiếng Pháp</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="de" onclick="hihiSetTopicPickerLang('de', this)">🇩🇪 Tiếng Đức</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="es" onclick="hihiSetTopicPickerLang('es', this)">🇪🇸 Tiếng TBN</button>
+        <button type="button" class="hihi-topic-lang-pill" data-lang="vi" onclick="hihiSetTopicPickerLang('vi', this)">🇻🇳 Tiếng Việt</button>
+      </div>
+
+      <input type="text" id="hihiTopicSearchInput" class="hihi-admin-input" placeholder="🔍 Tìm kiếm chủ đề từ vựng..." oninput="hihiFilterTopicList()" style="margin-bottom:12px;">
+      <div id="hihiTopicListContainer" style="display:grid;grid-template-columns:1fr;gap:8px;max-height:360px;overflow-y:auto;">
+        <div style="text-align:center;padding:20px;color:var(--hihi-nav-text,#94a3b8);"><i class="fas fa-spinner fa-spin"></i> Đang tải danh sách chủ đề từ GitHub...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- HIHI STUDY APP SWITCHER MODAL -->
+<div id="hihiSysModalOverlay" class="hihi-modal-overlay" onclick="closeHiHiSysMenu(event)">
+  <div class="hihi-modal-box" onclick="event.stopPropagation()">
+    <div class="hihi-modal-header">
+      <div class="hihi-modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#38bdf8;">
+          <circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+          <circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>
+          <circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+        <span>Hệ sinh thái Laterano Hub</span>
+      </div>
+      <button class="hihi-modal-close" onclick="closeHiHiSysMenu()">&times;</button>
+    </div>
+        <div class="hihi-modal-grid">
+      <a href="https://laterani.github.io/" class="hihi-grid-card current">
+          <div class="hihi-grid-icon hihi-icon-home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Trang Chủ</div>
+            <div class="hihi-grid-desc">Cổng ứng dụng &amp; tiện ích</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/tuvung/" class="hihi-grid-card">
+          <div class="hihi-grid-icon hihi-icon-tuvung"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Luyện Từ Vựng</div>
+            <div class="hihi-grid-desc">Thẻ flashcard & phát âm</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/chinhta/" class="hihi-grid-card">
+          <div class="hihi-grid-icon hihi-icon-chinhta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8"/><line x1="10" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="14" y2="8"/><line x1="18" y1="8" x2="18" y2="8"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/><line x1="10" y1="16" x2="14" y2="16"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Luyện Chính Tả</div>
+            <div class="hihi-grid-desc">Nghe chép chính tả</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/dich/" class="hihi-grid-card">
+          <div class="hihi-grid-icon hihi-icon-dich"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Luyện Dịch</div>
+            <div class="hihi-grid-desc">Dịch câu & ngữ cảnh</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/note/" class="hihi-grid-card">
+          <div class="hihi-grid-icon hihi-icon-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Kho Lưu</div>
+            <div class="hihi-grid-desc">Ghi chú cá nhân</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/bamhuyet/" class="hihi-grid-card">
+          <div class="hihi-grid-icon hihi-icon-bamhuyet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Bấm Huyệt</div>
+            <div class="hihi-grid-desc">Sức khỏe trị liệu</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/rosa/" class="hihi-grid-card">
+          <div class="hihi-grid-icon hihi-icon-rosa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M7 8h10"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Lần Hạt Mân Côi</div>
+            <div class="hihi-grid-desc">20 mầu nhiệm Mân Côi</div>
+          </div>
+      </a>
+      <a href="https://laterani.github.io/lich/" class="hihi-grid-card">
+          <div class="hihi-grid-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><line x1="8" y1="2.8" x2="8" y2="6.2"/><line x1="16" y1="2.8" x2="16" y2="6.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Lịch Capuchin VN</div>
+            <div class="hihi-grid-desc">Lịch 2027 &amp; Lời Chúa mỗi ngày</div>
+          </div>
+      </a>
+      <a href="https://github.com/laterani/Late-media" target="_blank" rel="noopener noreferrer" class="hihi-grid-card">
+          <div class="hihi-grid-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><polygon points="10 9 16 12 10 15 10 9"/></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Late Media Thuyết Minh</div>
+            <div class="hihi-grid-desc">Phát video &amp; thuyết minh AI</div>
+          </div>
+      </a>
+      <a href="#userscripts" class="hihi-grid-card" onclick="if(window.openHiHiScriptsModal){openHiHiScriptsModal(event);closeHiHiSysMenu();return false;}">
+          <div class="hihi-grid-icon" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Kho Userscripts</div>
+            <div class="hihi-grid-desc">Tiện ích Tampermonkey</div>
+          </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+
+    <!-- HIHI USERSCRIPTS & EXTENSIONS MODAL -->
+<div id="hihiScriptsModalOverlay" class="hihi-modal-overlay" onclick="closeHiHiScriptsModal(event)">
+  <div class="hihi-modal-box" onclick="event.stopPropagation()">
+    <div class="hihi-modal-header">
+      <div class="hihi-modal-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>Kho Userscripts & Tiện Ích Tampermonkey</span>
+      </div>
+      <button class="hihi-modal-close" onclick="closeHiHiScriptsModal()">&times;</button>
+    </div>
+    <div style="font-size:0.82rem;color:var(--color-muted);margin-bottom:14px;line-height:1.5;">
+      Chọn script bên dưới để cài qua <strong>Tampermonkey</strong> / <strong>Violentmonkey</strong> trên trình duyệt:
+    </div>
+    <div class="hihi-modal-grid">
+      <a href="https://github.com/laterani/MemAIHelper" target="_blank" rel="noopener noreferrer" class="hihi-grid-card">
+          <div class="hihi-grid-icon" >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Memrise AI Helper</div>
+            <div class="hihi-grid-desc">Dịch song ngữ AI Memrise & Duolingo</div>
+          </div>
+      </a>
+      <a href="https://github.com/laterani/nhachocbai" target="_blank" rel="noopener noreferrer" class="hihi-grid-card">
+          <div class="hihi-grid-icon" >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Nhắc Học Bài Script</div>
+            <div class="hihi-grid-desc">Nhắc nhở học tập & ôn từ vựng</div>
+          </div>
+      </a>
+      <a href="https://github.com/laterani/MemTTS" target="_blank" rel="noopener noreferrer" class="hihi-grid-card">
+          <div class="hihi-grid-icon" >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/></svg>
+          </div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Memrise TTS Pronounce</div>
+            <div class="hihi-grid-desc">Phát âm chuẩn giọng bản xứ trên Memrise</div>
+          </div>
+      </a>
+      <a href="https://github.com/laterani/DuoDoubleClick" target="_blank" rel="noopener noreferrer" class="hihi-grid-card">
+          <div class="hihi-grid-icon" >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Duolingo Double Click</div>
+            <div class="hihi-grid-desc">Nhấp đúp chuột trả lời nhanh Duolingo</div>
+          </div>
+      </a>
+      <a href="https://raw.githubusercontent.com/laterani/note/main/laterano-note-clipper.user.js" target="_blank" rel="noopener noreferrer" class="hihi-grid-card">
+          <div class="hihi-grid-icon" >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
+          <div class="hihi-grid-info">
+            <div class="hihi-grid-name">Laterano Notes Clipper</div>
+            <div class="hihi-grid-desc">Lưu nhanh ảnh & bài viết vào Notes</div>
+          </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     PWA & SHARED HIHI STUDY SYSTEM SCRIPTS
+     ========================================================================== -->
+
+<script id="hihi-global-nav-script">
+function applyHiHiTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.classList.toggle('light', theme === 'light');
+  if (document.body) {
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+    document.body.classList.toggle('light-theme', theme === 'light');
+  }
+  var sun = document.getElementById('hihiSysSun');
+  var moon = document.getElementById('hihiSysMoon');
+  if (sun && moon) {
+    sun.style.display = theme === 'light' ? 'block' : 'none';
+    moon.style.display = theme === 'light' ? 'none' : 'block';
+  }
+}
+
+function toggleHiHiSysTheme() {
+  var isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+  var next = isDark ? 'light' : 'dark';
+  localStorage.setItem('hihi-theme', next);
+  applyHiHiTheme(next);
+}
+
+function toggleHiHiSysMenu(e) {
+  if (e) e.stopPropagation();
+  var m = document.getElementById('hihiSysModalOverlay');
+  if (m) m.classList.toggle('active');
+}
+
+function openHiHiSysMenu(e) {
+  if (e) e.stopPropagation();
+  var m = document.getElementById('hihiSysModalOverlay');
+  if (m) m.classList.add('active');
+}
+
+function closeHiHiSysMenu(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains('hihi-modal-close')) return;
+  var m = document.getElementById('hihiSysModalOverlay');
+  if (m) m.classList.remove('active');
+}
+
+function openHiHiScriptsModal(e) {
+  if (e) e.stopPropagation();
+  var m = document.getElementById('hihiScriptsModalOverlay');
+  if (m) m.classList.add('active');
+}
+
+function closeHiHiScriptsModal(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains('hihi-modal-close')) return;
+  var m = document.getElementById('hihiScriptsModalOverlay');
+  if (m) m.classList.remove('active');
+}
+
+window.openHiHiSysMenu = openHiHiSysMenu;
+window.toggleHiHiSysMenu = toggleHiHiSysMenu;
+window.closeHiHiSysMenu = closeHiHiSysMenu;
+window.openHiHiScriptsModal = openHiHiScriptsModal;
+window.closeHiHiScriptsModal = closeHiHiScriptsModal;
+
+// Tự động mở Modal Userscript nếu URL có hash #userscripts
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.location.hash === '#userscripts' && typeof openHiHiScriptsModal === 'function') {
+    setTimeout(openHiHiScriptsModal, 250);
+  }
+});
+window.addEventListener('hashchange', function() {
+  if (window.location.hash === '#userscripts' && typeof openHiHiScriptsModal === 'function') {
+    openHiHiScriptsModal();
+  }
+});
+
+window.toggleHiHiSysTheme = toggleHiHiSysTheme;
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeHiHiSysMenu();
+    closeHiHiScriptsModal();
+  }
+});
+
+(function() {
+  var saved = localStorage.getItem('hihi-theme');
+  if (!saved) {
+    saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  applyHiHiTheme(saved);
+})();
+</script>
+
+
+<!-- FIREBASE & HIHI SHARED SUITE LOGIC -->
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, onSnapshot, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check.js";
+
+const hihiFirebaseConfig = {
+  apiKey: "AIzaSyDtaVYb_72YvoGzvcERJZypUGS-u3skz2M",
+  authDomain: "tuvung-88e8d.firebaseapp.com",
+  databaseURL: "https://tuvung-88e8d-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "tuvung-88e8d",
+  storageBucket: "tuvung-88e8d.firebasestorage.app",
+  messagingSenderId: "722559465686",
+  appId: "1:722559465686:web:bae1a77791205d372db177",
+  measurementId: "G-T785TQ3V32"
+};
+
+const HIHI_ADMIN_EMAIL_SHA256 = "26203d980cb2520d3ff0c72d1ff4fd0927e6aeec9c083a728637c1219a911d26";
+function hihiIsAdminEmail(rawEmail) {
+  if (!rawEmail || typeof rawEmail !== "string") return false;
+  const bytes = new TextEncoder().encode(rawEmail.trim().toLowerCase());
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const bitLen = bytes.length * 8;
+  const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(padLen);
+  buf.set(bytes);
+  buf[bytes.length] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(padLen - 4, bitLen >>> 0, false);
+  dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000) >>> 0, false);
+  const w = new Uint32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let i = 0; i < padLen; i += 64) {
+    for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+    for (let j = 16; j < 64; j++) {
+      const s0 = rotr(w[j-15],7) ^ rotr(w[j-15],18) ^ (w[j-15] >>> 3);
+      const s1 = rotr(w[j-2],17) ^ rotr(w[j-2],19) ^ (w[j-2] >>> 10);
+      w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for (let j = 0; j < 64; j++) {
+      const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+      const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d + t1) >>> 0; d=c; c=b; b=a; a=(t1 + t2) >>> 0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+    h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  const hex = [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8,"0")).join("");
+  return hex === HIHI_ADMIN_EMAIL_SHA256;
+}
+
+// Khởi tạo Firebase App DUY NHẤT [DEFAULT] cho toàn hệ sinh thái + Kích hoạt Persistent Local Cache
+const hihiApp = getApps().length === 0 ? initializeApp(hihiFirebaseConfig) : getApp();
+const auth = getAuth(hihiApp);
+let db;
+try {
+  db = initializeFirestore(hihiApp, {
+    localCache: persistentLocalCache({
+      tabManager: persistentMultipleTabManager()
+    })
+  });
+} catch(e) {
+  db = getFirestore(hihiApp);
+}
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: 'select_account' });
+
+window.hihiCurrentUserData = null;
+window.hihiStagedWords = [];
+
+// --- 1. AUTH MANAGEMENT (UNIFIED SSO CONTROLLER) ---
+window.hihiAuth = {
+  app: hihiApp,
+  auth,
+  db,
+  initAppCheck(siteKey) {
+    const key = siteKey || window.HIHI_RECAPTCHA_KEY || localStorage.getItem('hihi_recaptcha_key');
+    if (!key) return null;
+    try {
+      return initializeAppCheck(hihiApp, {
+        provider: new ReCaptchaV3Provider(key),
+        isTokenAutoRefreshEnabled: true
+      });
+    } catch (e) {
+      console.warn('[Laterano AppCheck]', e.message);
+      return null;
+    }
+  },
+  provider,
+  async login() {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch(err) {
+      console.warn("Popup sign-in warning:", err.code, err.message);
+      if (err.code === "auth/popup-blocked" || 
+          err.code === "auth/popup-closed-by-user" || 
+          err.code === "auth/cancelled-popup-request" ||
+          /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+        try {
+          await signInWithRedirect(auth, provider);
+        } catch(redirectErr) {
+          console.error("Redirect login error:", redirectErr);
+          alert("Không thể đăng nhập Google: " + redirectErr.message);
+        }
+      } else {
+        alert("Đăng nhập Google thất bại: " + err.message);
+      }
+    }
+  },
+  async logout() {
+    try {
+      await signOut(auth);
+      localStorage.removeItem("hihiGuest");
+      sessionStorage.removeItem("hihi_cached_topics");
+      sessionStorage.removeItem("hihi_lb_cache");
+      window.location.reload();
+    } catch(err) {
+      console.error("Logout failed:", err);
+    }
+  }
+};
+
+window.hihiAuthLogin = () => window.hihiAuth.login();
+window.hihiAuthLogout = () => window.hihiAuth.logout();
+
+// Xử lý kết quả đăng nhập sau khi quay lại từ signInWithRedirect
+getRedirectResult(auth).then((result) => {
+  if (result && result.user) {
+    console.log("Xác thực thành công qua Redirect:", result.user.email);
+  }
+}).catch((err) => {
+  console.warn("Redirect result check:", err);
+});
+
+// Kích hoạt ngay nếu người dùng đã click đăng nhập trước khi script tải xong
+if (window._hihiPendingLogin) {
+  delete window._hihiPendingLogin;
+  window.hihiAuth.login();
+}
+
+window.toggleHiHiUserMenu = function(e) {
+  if (e) e.stopPropagation();
+  const d = document.getElementById("hihiUserDropdown");
+  if (d) d.classList.toggle("active");
+};
+
+document.addEventListener("click", function() {
+  const d = document.getElementById("hihiUserDropdown");
+  if (d) d.classList.remove("active");
+});
+
+onAuthStateChanged(auth, async (user) => {
+  const authBtn = document.getElementById("hihiSysAuthBtn");
+  const heroLoginBtn = document.getElementById("hihiHeroLoginBtn");
+  const userPill = document.getElementById("hihiUserPill");
+  const avatar = document.getElementById("hihiUserAvatar");
+  const name = document.getElementById("hihiUserName");
+  const dropAvatar = document.getElementById("hihiDropAvatar");
+  const dropName = document.getElementById("hihiDropName");
+  const dropEmail = document.getElementById("hihiDropEmail");
+  const adminBadge = document.getElementById("hihiAdminBadge");
+  const adminStudioBtn = document.getElementById("hihiAdminStudioBtn");
+
+  if (user) {
+    let isAdmin = hihiIsAdminEmail(user.email);
+    window.hihiIsAdmin = isAdmin;
+    if (typeof user.getIdTokenResult === 'function') {
+      user.getIdTokenResult().then(tokenResult => {
+        if (tokenResult && tokenResult.claims && tokenResult.claims.admin === true) {
+          window.hihiIsAdmin = true;
+          if (adminBadge) adminBadge.style.display = "inline-block";
+          if (adminStudioBtn) adminStudioBtn.style.display = (adminStudioBtn.tagName === 'BUTTON' ? "inline-flex" : "flex");
+        }
+      }).catch(() => {});
+    }
+    if (authBtn) authBtn.style.display = "none";
+    if (heroLoginBtn) heroLoginBtn.style.display = "none";
+    if (userPill) userPill.style.display = "inline-flex";
+    if (avatar) avatar.src = user.photoURL || avatar.src;
+    if (name) name.textContent = user.displayName || user.email.split("@")[0];
+    if (dropAvatar) dropAvatar.src = user.photoURL || dropAvatar.src;
+    if (dropName) dropName.textContent = user.displayName || "Học viên";
+    if (dropEmail) dropEmail.textContent = user.email;
+    if (adminBadge) adminBadge.style.display = isAdmin ? "inline-block" : "none";
+    if (adminStudioBtn) adminStudioBtn.style.display = isAdmin ? "flex" : "none";
+
+    window.dispatchEvent(new CustomEvent('hihi-auth-changed', {
+      detail: { user, isAdmin }
+    }));
+
+    // Tối ưu hóa: Nạp thông tin người dùng từ Firestore (hoặc persistent local cache)
+    try {
+      const userRef = doc(db, "hihi_leaderboard", user.uid);
+      const snap = await getDoc(userRef);
+      if (snap.exists()) {
+        window.hihiCurrentUserData = snap.data();
+      } else {
+        const wk = hihiWeekKey();
+        const mk = hihiMonthKey();
+        window.hihiCurrentUserData = {
+          uid: user.uid,
+          displayName: user.displayName || "Học viên",
+          photoURL: user.photoURL || "",
+          email: user.email,
+          total_score: 0,
+          tuvung_score: 0,
+          chinhta_score: 0,
+          dich_score: 0,
+          weekKey: wk,
+          week_score: 0,
+          monthKey: mk,
+          month_score: 0,
+          monthly: {},
+          lastActive: Date.now()
+        };
+        await setDoc(userRef, window.hihiCurrentUserData);
+      }
+      hihiUpdateScoreUI(window.hihiCurrentUserData);
+    } catch(e) {
+      console.warn("Firestore user sync:", e);
+    }
+  } else {
+    window.hihiIsAdmin = false;
+    window.hihiCurrentUserData = null;
+    if (authBtn) authBtn.style.display = "inline-flex";
+    if (heroLoginBtn) heroLoginBtn.style.display = "inline-flex";
+    if (userPill) userPill.style.display = "none";
+    if (adminBadge) adminBadge.style.display = "none";
+    if (adminStudioBtn) adminStudioBtn.style.display = "none";
+    if (dropName) dropName.textContent = "Khách";
+    if (dropEmail) dropEmail.textContent = "Chưa đăng nhập";
+
+    window.dispatchEvent(new CustomEvent('hihi-auth-changed', {
+      detail: { user: null, isAdmin: false }
+    }));
+  }
+});
+
+function hihiUpdateScoreUI(data) {
+  if (!data) return;
+  const tot = document.getElementById("hihiScoreTotal");
+  const voc = document.getElementById("hihiScoreVocab");
+  const spl = document.getElementById("hihiScoreSpell");
+  if (tot) tot.textContent = data.total_score || 0;
+  if (voc) voc.textContent = data.tuvung_score || 0;
+  if (spl) spl.textContent = data.chinhta_score || 0;
+}
+
+// --- 2. LEADERBOARD API (HỖ TRỢ TUẦN, THÁNG, CHỌN THÁNG, CLIENT CACHE) ---
+function hihiWeekKey(d) {
+  d = d || new Date();
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  const week = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+  return date.getUTCFullYear() + '-W' + String(week).padStart(2, '0');
+}
+
+function hihiMonthKey(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+
+let hihiScoreDebounceTimer = null;
+let hihiPendingScores = { tuvung: 0, chinhta: 0, dich: 0 };
+
+window.hihiUpdateScore = function(appKey, pointsToAdd) {
+  const user = auth.currentUser;
+  if (!user || !pointsToAdd || pointsToAdd <= 0) return;
+
+  if (appKey === 'tuvung' || appKey === 'chinhta' || appKey === 'dich') {
+    hihiPendingScores[appKey] += pointsToAdd;
+  }
+
+  // Cập nhật UI lạc quan (Optimistic UI) ngay lập tức
+  if (window.hihiCurrentUserData) {
+    window.hihiCurrentUserData[appKey + '_score'] = (window.hihiCurrentUserData[appKey + '_score'] || 0) + pointsToAdd;
+    window.hihiCurrentUserData.total_score = (window.hihiCurrentUserData.total_score || 0) + pointsToAdd;
+    hihiUpdateScoreUI(window.hihiCurrentUserData);
+  }
+
+  clearTimeout(hihiScoreDebounceTimer);
+  hihiScoreDebounceTimer = setTimeout(async () => {
+    try {
+      const userRef = doc(db, "hihi_leaderboard", user.uid);
+      const snap = await getDoc(userRef);
+      const wk = hihiWeekKey();
+      const mk = hihiMonthKey();
+
+      let data = snap.exists() ? snap.data() : {
+        uid: user.uid,
+        displayName: user.displayName || "Học viên",
+        photoURL: user.photoURL || "",
+        email: user.email,
+        total_score: 0,
+        tuvung_score: 0,
+        chinhta_score: 0,
+        dich_score: 0,
+        weekKey: wk,
+        week_score: 0,
+        week_tuvung: 0,
+        week_chinhta: 0,
+        week_dich: 0,
+        monthKey: mk,
+        month_score: 0,
+        month_tuvung: 0,
+        month_chinhta: 0,
+        month_dich: 0,
+        monthly: {}
+      };
+
+      const addT = hihiPendingScores.tuvung;
+      const addC = hihiPendingScores.chinhta;
+      const addD = hihiPendingScores.dich;
+      const totalAdd = addT + addC + addD;
+      hihiPendingScores = { tuvung: 0, chinhta: 0, dich: 0 };
+
+      // 1. Cập nhật All-Time
+      data.tuvung_score = (data.tuvung_score || 0) + addT;
+      data.chinhta_score = (data.chinhta_score || 0) + addC;
+      data.dich_score = (data.dich_score || 0) + addD;
+      data.total_score = (data.total_score || 0) + totalAdd;
+
+      // 2. Cập nhật Tuần
+      if (data.weekKey !== wk) {
+        data.weekKey = wk;
+        data.week_score = totalAdd;
+        data.week_tuvung = addT;
+        data.week_chinhta = addC;
+        data.week_dich = addD;
+      } else {
+        data.week_score = (data.week_score || 0) + totalAdd;
+        data.week_tuvung = (data.week_tuvung || 0) + addT;
+        data.week_chinhta = (data.week_chinhta || 0) + addC;
+        data.week_dich = (data.week_dich || 0) + addD;
+      }
+
+      // 3. Cập nhật Tháng
+      if (data.monthKey !== mk) {
+        data.monthKey = mk;
+        data.month_score = totalAdd;
+        data.month_tuvung = addT;
+        data.month_chinhta = addC;
+        data.month_dich = addD;
+      } else {
+        data.month_score = (data.month_score || 0) + totalAdd;
+        data.month_tuvung = (data.month_tuvung || 0) + addT;
+        data.month_chinhta = (data.month_chinhta || 0) + addC;
+        data.month_dich = (data.month_dich || 0) + addD;
+      }
+
+      // 4. Cập nhật Map Lịch sử theo Tháng (monthly)
+      data.monthly = data.monthly || {};
+      const oldMonth = data.monthly[mk] || { score: 0, tuvung: 0, chinhta: 0, dich: 0 };
+      data.monthly[mk] = {
+        score: (oldMonth.score || 0) + totalAdd,
+        tuvung: (oldMonth.tuvung || 0) + addT,
+        chinhta: (oldMonth.chinhta || 0) + addC,
+        dich: (oldMonth.dich || 0) + addD
+      };
+
+      data.lastActive = Date.now();
+      data.displayName = user.displayName || data.displayName;
+      data.photoURL = user.photoURL || data.photoURL;
+      data.email = user.email || data.email;
+
+      await setDoc(userRef, data, { merge: true });
+      window.hihiCurrentUserData = data;
+      hihiUpdateScoreUI(data);
+    } catch(e) {
+      console.warn("Lưu điểm Firebase:", e);
+    }
+  }, 2500);
+};
+
+// --- 3. MEMRISE ADMIN STUDIO (MULTI-LANGUAGE SUPPORT) ---
+const HIHI_LANGUAGES = {
+  en: {
+    name: "Tiếng Anh",
+    flag: "🇺🇸",
+    wordLabel: "Từ vựng Tiếng Anh (Word) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Phiên âm (IPA)",
+    placeholder: "e.g. meticulous",
+    ipaPlaceholder: "e.g. /məˈtɪk.jə.ləs/",
+    examplePlaceholder: "e.g. He is meticulous about his work.",
+    bulkExample: "meticulous\ttỉ mỉ, cẩn thận\t/məˈtɪk.jə.ləs/\tHe is meticulous about his work.\nresilient\tkiên cường\t/rɪˈzɪl.jənt/\tChildren are resilient."
+  },
+  id: {
+    name: "Tiếng Indo",
+    flag: "🇮🇩",
+    wordLabel: "Từ vựng Tiếng Indo (Kata) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Phiên âm / Cách đọc",
+    placeholder: "e.g. selamat pagi, terima kasih",
+    ipaPlaceholder: "e.g. səˈlamat ˈpaɡi",
+    examplePlaceholder: "e.g. Selamat pagi, apa kabar?",
+    bulkExample: "selamat pagi\txin chào buổi sáng\tsəˈlamat ˈpaɡi\tSelamat pagi, apa kabar?\nterima kasih\tcảm ơn\ttəˈrima ˈkasih\tTerima kasih nhiều."
+  },
+  ja: {
+    name: "Tiếng Nhật",
+    flag: "🇯🇵",
+    wordLabel: "Từ vựng Tiếng Nhật (単語) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Cách đọc / Furigana",
+    placeholder: "e.g. ありがとう, こんにちは",
+    ipaPlaceholder: "e.g. arigatou, konnichiwa",
+    examplePlaceholder: "e.g. どうもありがとうございます。",
+    bulkExample: "ありがとう\tcảm ơn\tarigatou\tどうもありがとうございます。\nこんにちは\txin chào\tkonnichiwa\tこんにちは、お元気ですか。"
+  },
+  ko: {
+    name: "Tiếng Hàn",
+    flag: "🇰🇷",
+    wordLabel: "Từ vựng Tiếng Hàn (단어) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Romaja / Phiên âm",
+    placeholder: "e.g. 안녕하세요, 감사합니다",
+    ipaPlaceholder: "e.g. annyeonghaseyo",
+    examplePlaceholder: "e.g. 만나서 반가워요.",
+    bulkExample: "안녕하세요\txin chào\tannyeonghaseyo\t만나서 반가워요.\n감사합니다\tcảm ơn\tgamsahamnida\t정말 감사합니다."
+  },
+  zh: {
+    name: "Tiếng Trung",
+    flag: "🇨🇳",
+    wordLabel: "Từ vựng Tiếng Trung (生词) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Bính âm (Pinyin)",
+    placeholder: "e.g. 你好, 谢谢",
+    ipaPlaceholder: "e.g. nǐ hǎo, xièxie",
+    examplePlaceholder: "e.g. 很高兴认识你。",
+    bulkExample: "你好\txin chào\tnǐ hǎo\t很高兴认识你。\n谢谢\tcảm ơn\txièxie\t非常感谢你。"
+  },
+  fr: {
+    name: "Tiếng Pháp",
+    flag: "🇫🇷",
+    wordLabel: "Từ vựng Tiếng Pháp (Mot) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Phiên âm (Phonétique)",
+    placeholder: "e.g. bonjour, merci",
+    ipaPlaceholder: "e.g. /bɔ̃.ʒuʁ/",
+    examplePlaceholder: "e.g. Bonjour, comment allez-vous ?",
+    bulkExample: "bonjour\txin chào\t/bɔ̃.ʒuʁ/\tBonjour, comment allez-vous ?\nmerci\tcảm ơn\t/mɛʁ.si/\tMerci beaucoup pour votre aide."
+  },
+  de: {
+    name: "Tiếng Đức",
+    flag: "🇩🇪",
+    wordLabel: "Từ vựng Tiếng Đức (Wort) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Phiên âm (Lautschrift)",
+    placeholder: "e.g. danke, guten tag",
+    ipaPlaceholder: "e.g. /ˈdaŋ.kə/",
+    examplePlaceholder: "e.g. Vielen Dank für Ihre Hilfe.",
+    bulkExample: "guten tag\txin chào\t/ˈɡuːtn̩ ˈtaːk/\tGuten Tag, wie geht es Ihnen?\ndanke\tcảm ơn\t/ˈdaŋ.kə/\tVielen Dank für Ihre Hilfe."
+  },
+  es: {
+    name: "Tiếng Tây Ban Nha",
+    flag: "🇪🇸",
+    wordLabel: "Từ vựng Tiếng TBN (Palabra) *:",
+    meaningLabel: "Nghĩa Tiếng Việt *:",
+    ipaLabel: "Phiên âm (Fonética)",
+    placeholder: "e.g. hola, gracias",
+    ipaPlaceholder: "e.g. /ˈo.la/",
+    examplePlaceholder: "e.g. Muchas gracias por todo.",
+    bulkExample: "hola\txin chào\t/ˈo.la/\t¡Hola! ¿Cómo estás?\ngracias\tcảm ơn\t/ˈɡɾa.sjas/\tMuchas gracias por todo."
+  },
+  vi: {
+    name: "Tiếng Việt",
+    flag: "🇻🇳",
+    wordLabel: "Từ vựng Tiếng Việt *:",
+    meaningLabel: "Giải thích ý nghĩa *:",
+    ipaLabel: "Từ loại / Ghi chú",
+    placeholder: "e.g. kiên trì, nỗ lực",
+    ipaPlaceholder: "e.g. danh từ, tính từ",
+    examplePlaceholder: "e.g. Kiên trì là chìa khóa của thành công.",
+    bulkExample: "kiên trì\tbền bỉ theo đuổi mục tiêu\ttính từ\tKiên trì là chìa khóa của thành công.\nnỗ lực\tcố gắng hết sức mình\tđộng từ\tCần nỗ lực mỗi ngày để tiến bộ."
+  }
+};
+
+window.hihiDetectCurrentAppLang = function() {
+  // 1. Saved admin choice
+  const savedAdminLang = localStorage.getItem("hihi_admin_lang");
+  if (savedAdminLang && HIHI_LANGUAGES[savedAdminLang]) return savedAdminLang;
+
+  // 2. App-specific active language (e.g. tuvung's currentLang or fp_aurora_lang)
+  if (typeof window.currentLang === "string" && HIHI_LANGUAGES[window.currentLang]) {
+    return window.currentLang;
+  }
+  const appLang = localStorage.getItem("fp_aurora_lang");
+  if (appLang && HIHI_LANGUAGES[appLang]) return appLang;
+
+  // 3. Fallback to English
+  return "en";
+};
+
+window.hihiOnAdminLangChange = function(langCode, savePreference = true) {
+  const cfg = HIHI_LANGUAGES[langCode] || HIHI_LANGUAGES.en;
+  if (savePreference) {
+    try { localStorage.setItem("hihi_admin_lang", langCode); } catch(e) {}
+  }
+  const sel = document.getElementById("hihiTopicLangSelect");
+  if (sel && sel.value !== langCode) sel.value = langCode;
+
+  const wLabel = document.getElementById("hihiWordInputLabel");
+  const wInput = document.getElementById("hihiSingleWord");
+  if (wLabel) wLabel.textContent = cfg.wordLabel;
+  if (wInput) wInput.placeholder = cfg.placeholder;
+
+  const mLabel = document.getElementById("hihiMeaningInputLabel");
+  if (mLabel) mLabel.textContent = cfg.meaningLabel;
+
+  const ipaLabel = document.getElementById("hihiIPAInputLabel");
+  const ipaInput = document.getElementById("hihiSingleIPA");
+  if (ipaLabel) ipaLabel.textContent = cfg.ipaLabel + ":";
+  if (ipaInput) ipaInput.placeholder = cfg.ipaPlaceholder;
+
+  const exInput = document.getElementById("hihiSingleExample");
+  if (exInput) exInput.placeholder = cfg.examplePlaceholder;
+
+  const thWord = document.getElementById("hihiThWord");
+  if (thWord) thWord.textContent = `Từ (${cfg.flag} ${cfg.name})`;
+
+  const thMeaning = document.getElementById("hihiThMeaning");
+  if (thMeaning) thMeaning.textContent = cfg.meaningLabel.replace(/\s*\*:\s*$/, "");
+
+  const thIPA = document.getElementById("hihiThIPA");
+  if (thIPA) thIPA.textContent = cfg.ipaLabel;
+
+  const bulkTextarea = document.getElementById("hihiBulkTextarea");
+  if (bulkTextarea && !bulkTextarea.value.trim()) {
+    bulkTextarea.placeholder = `Ví dụ dán bảng ${cfg.name}:\n${cfg.bulkExample}\n\nHoặc dán dạng văn bản:\nhello - xin chào\nworld : thế giới`;
+  }
+};
+
+window.hihiOpenAdminStudio = function() {
+  if (!window.hihiIsAdmin) {
+    alert("Chức năng chỉ dành cho quản trị viên hệ thống!");
+    return;
+  }
+  const detectedLang = hihiDetectCurrentAppLang();
+  hihiOnAdminLangChange(detectedLang, false);
+
+  const m = document.getElementById("hihiAdminModal");
+  if (m) m.classList.add("active");
+  hihiRenderWordTable();
+};
+
+window.hihiCloseAdminStudio = function(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains("hihi-suite-modal-close")) return;
+  const m = document.getElementById("hihiAdminModal");
+  if (m) m.classList.remove("active");
+};
+
+window.hihiSwitchAdminTab = function(tabName) {
+  document.getElementById("hihiTabSingleBtn")?.classList.toggle("active", tabName === "single");
+  document.getElementById("hihiTabBulkBtn")?.classList.toggle("active", tabName === "bulk");
+  document.getElementById("hihiTabManageBtn")?.classList.toggle("active", tabName === "manage");
+
+  const tabSingle = document.getElementById("hihiAdminTabSingle");
+  const tabBulk = document.getElementById("hihiAdminTabBulk");
+  const tabManage = document.getElementById("hihiAdminTabManage");
+  if (tabSingle) tabSingle.style.display = tabName === "single" ? "block" : "none";
+  if (tabBulk) tabBulk.style.display = tabName === "bulk" ? "block" : "none";
+  if (tabManage) tabManage.style.display = tabName === "manage" ? "block" : "none";
+
+  if (tabName === "manage") hihiLoadCustomTopicsList();
+};
+
+window.hihiAddSingleWord = function() {
+  const sel = document.getElementById("hihiTopicLangSelect");
+  const langCode = sel ? sel.value : (localStorage.getItem("hihi_admin_lang") || hihiDetectCurrentAppLang());
+  const cfg = HIHI_LANGUAGES[langCode] || HIHI_LANGUAGES.en;
+
+  const w = document.getElementById("hihiSingleWord").value.trim();
+  const m = document.getElementById("hihiSingleMeaning").value.trim();
+  const p = document.getElementById("hihiSingleIPA").value.trim();
+  const e = document.getElementById("hihiSingleExample").value.trim();
+
+  if (!w || !m) {
+    alert(`Vui lòng nhập Từ (${cfg.name}) và Nghĩa!`);
+    return;
+  }
+
+  window.hihiStagedWords.push({
+    word: w,
+    meaning: m,
+    phonetic: p || "",
+    example: e || "",
+    lang: langCode,
+    // Dual compatibility with legacy engines:
+    english: w,
+    vietnamese: m,
+    ipa: p || ""
+  });
+
+  document.getElementById("hihiSingleWord").value = "";
+  document.getElementById("hihiSingleMeaning").value = "";
+  document.getElementById("hihiSingleIPA").value = "";
+  document.getElementById("hihiSingleExample").value = "";
+
+  hihiRenderWordTable();
+};
+
+window.hihiParseBulkInput = function() {
+  const sel = document.getElementById("hihiTopicLangSelect");
+  const langCode = sel ? sel.value : (localStorage.getItem("hihi_admin_lang") || hihiDetectCurrentAppLang());
+  const raw = document.getElementById("hihiBulkTextarea").value.trim();
+  if (!raw) return;
+
+  const lines = raw.split(/\r?\n/);
+  let count = 0;
+  for (const line of lines) {
+    const l = line.trim();
+    if (!l) continue;
+    let parts = [];
+    if (l.includes("\t")) parts = l.split("\t");
+    else if (l.includes(" - ")) parts = l.split(" - ");
+    else if (l.includes(":")) parts = l.split(":");
+    else if (l.includes(",")) parts = l.split(",");
+
+    if (parts.length >= 2) {
+      const w = parts[0].trim();
+      const m = parts[1].trim();
+      const p = parts[2] ? parts[2].trim() : "";
+      const e = parts[3] ? parts[3].trim() : "";
+      window.hihiStagedWords.push({
+        word: w,
+        meaning: m,
+        phonetic: p,
+        example: e,
+        lang: langCode,
+        english: w,
+        vietnamese: m,
+        ipa: p
+      });
+      count++;
+    }
+  }
+
+  document.getElementById("hihiBulkTextarea").value = "";
+  hihiSwitchAdminTab("single");
+  hihiRenderWordTable();
+  alert(`Đã nạp thành công ${count} từ vựng từ văn bản!`);
+};
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function hihiRenderWordTable() {
+  const countEl = document.getElementById("hihiWordCount") || document.getElementById("hihiWordCountBadge");
+  const tbody = document.getElementById("hihiWordTableBody") || document.getElementById("hihiStagedTableBody");
+  if (!tbody) return;
+
+  if (countEl) countEl.textContent = `${window.hihiStagedWords.length}`;
+
+  if (window.hihiStagedWords.length === 0) {
+    tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;padding:20px;color:var(--hihi-nav-text,#94a3b8);'>Chưa có từ nào. Hãy thêm từ hoặc dán danh sách hàng loạt ở trên.</td></tr>";
+    return;
+  }
+
+  tbody.innerHTML = window.hihiStagedWords.map((item, idx) => `
+    <tr>
+      <td style="color:#94a3b8;font-size:0.75rem;width:30px;">${idx + 1}</td>
+      <td style="font-weight:600;color:var(--color-ink);">${escapeHtml(item.word || item.english)}</td>
+      <td>${escapeHtml(item.meaning || item.vietnamese)}</td>
+      <td style="color:#38bdf8;font-size:0.82rem;">${escapeHtml(item.phonetic || item.ipa || "-")}</td>
+      <td style="font-size:0.8rem;color:#94a3b8;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.example || "-")}</td>
+      <td style="text-align:right;width:40px;">
+        <button class="hihi-btn-secondary" style="padding:2px 8px;font-size:0.75rem;color:#ef4444;" onclick="hihiRemoveWord(${idx})"><i class="fas fa-times"></i></button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+window.hihiRemoveWord = function(index) {
+  window.hihiStagedWords.splice(index, 1);
+  hihiRenderWordTable();
+};
+
+window.hihiClearWordList = function() {
+  if (confirm("Xóa toàn bộ từ vựng đang soạn thảo?")) {
+    window.hihiStagedWords = [];
+    hihiRenderWordTable();
+  }
+};
+
+window.hihiSaveTopicToFirebase = async function() {
+  const nameInput = document.getElementById("hihiTopicNameInput");
+  const name = nameInput ? nameInput.value.trim() : "";
+  const sel = document.getElementById("hihiTopicLangSelect");
+  const langCode = sel ? sel.value : (localStorage.getItem("hihi_admin_lang") || hihiDetectCurrentAppLang());
+  const cfg = HIHI_LANGUAGES[langCode] || HIHI_LANGUAGES.en;
+
+  if (!name) {
+    alert("Vui lòng nhập Tên Chủ Đề!");
+    return;
+  }
+  if (window.hihiStagedWords.length === 0) {
+    alert("Vui lòng thêm ít nhất 1 từ vựng!");
+    return;
+  }
+  try {
+    const rawSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "topic-" + Date.now();
+    const slug = langCode !== "en" ? `${langCode}-${rawSlug}` : rawSlug;
+    const docRef = doc(db, "hihi_custom_topics", slug);
+    await setDoc(docRef, {
+      name: name,
+      lang: langCode,
+      langName: cfg.name,
+      flag: cfg.flag,
+      words: window.hihiStagedWords,
+      createdAt: Date.now(),
+      createdBy: auth.currentUser?.email || "Admin"
+    });
+    alert(`Đã lưu thành công chủ đề "${cfg.flag} ${name}" (${cfg.name}) với ${window.hihiStagedWords.length} từ vào Firebase!`);
+    sessionStorage.removeItem("hihi_cached_topics");
+  } catch(e) {
+    alert("Lỗi lưu Firebase: " + e.message);
+  }
+};
+
+window.hihiDownloadTopicJSON = function() {
+  const name = document.getElementById("hihiTopicNameInput").value.trim() || "chu-de-moi";
+  const sel = document.getElementById("hihiTopicLangSelect");
+  const langCode = sel ? sel.value : (localStorage.getItem("hihi_admin_lang") || hihiDetectCurrentAppLang());
+  const cfg = HIHI_LANGUAGES[langCode] || HIHI_LANGUAGES.en;
+
+  if (window.hihiStagedWords.length === 0) {
+    alert("Chưa có từ vựng nào để tải về!");
+    return;
+  }
+  const payload = {
+    name: name,
+    lang: langCode,
+    langName: cfg.name,
+    flag: cfg.flag,
+    words: window.hihiStagedWords
+  };
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+  const a = document.createElement("a");
+  a.setAttribute("href", dataStr);
+  const filePrefix = langCode !== "en" ? `${langCode}_` : "";
+  a.setAttribute("download", `${filePrefix}${name.toLowerCase().replace(/\s+/g, "_")}.json`);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
+
+async function hihiLoadCustomTopicsList() {
+  const container = document.getElementById("hihiManageTopicList");
+  if (!container) return;
+  container.innerHTML = "<div style='color:var(--hihi-nav-text,#94a3b8);text-align:center;padding:20px;'><i class='fas fa-spinner fa-spin'></i> Đang tải...</div>";
+  try {
+    const snap = await getDocs(collection(db, "hihi_custom_topics"));
+    if (snap.empty) {
+      container.innerHTML = "<div style='color:#94a3b8;text-align:center;padding:20px;'>Chưa có chủ đề tùy chỉnh nào được tạo.</div>";
+      return;
+    }
+    container.innerHTML = "";
+    snap.forEach((dSnap) => {
+      const t = dSnap.data();
+      const flag = t.flag || (HIHI_LANGUAGES[t.lang]?.flag) || "🌐";
+      const langLabel = t.langName || (HIHI_LANGUAGES[t.lang]?.name) || "Tiếng Anh";
+      const div = document.createElement("div");
+      div.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);";
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;color:var(--color-ink);">
+            <span style="margin-right:6px;">${escapeHtml(flag)}</span>${escapeHtml(t.name)}
+            <span style="display:inline-block;margin-left:6px;font-size:0.7rem;padding:1px 6px;border-radius:4px;background:rgba(56,189,248,0.15);color:#38bdf8;font-weight:600;">${escapeHtml(langLabel)}</span>
+          </div>
+          <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px;">${t.words?.length || 0} từ vựng</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="hihi-btn-secondary" style="padding:4px 8px;font-size:0.75rem;" onclick="hihiLoadTopicToEdit(this.dataset.topicId)" data-topic-id="${escapeHtml(dSnap.id)}"><i class="fas fa-edit"></i> Nạp</button>
+          <button class="hihi-btn-secondary" style="padding:4px 8px;font-size:0.75rem;color:#ef4444;" onclick="hihiDeleteTopic(this.dataset.topicId)" data-topic-id="${escapeHtml(dSnap.id)}"><i class="fas fa-trash"></i></button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  } catch(e) {
+    container.innerHTML = `<span style="color:#ef4444;">Lỗi tải: ${escapeHtml(e.message)}</span>`;
+  }
+}
+
+window.hihiLoadTopicToEdit = async function(id) {
+  try {
+    const snap = await getDoc(doc(db, "hihi_custom_topics", id));
+    if (snap.exists()) {
+      const data = snap.data();
+      const topicNameInput = document.getElementById("hihiTopicNameInput");
+      if (topicNameInput) topicNameInput.value = data.name || "";
+      const topicLang = data.lang || "en";
+      hihiOnAdminLangChange(topicLang, false);
+      window.hihiStagedWords = data.words || [];
+      hihiSwitchAdminTab("single");
+      hihiRenderWordTable();
+    }
+  } catch(e) { alert(e.message); }
+};
+
+window.hihiDeleteTopic = async function(id) {
+  if (confirm("Xác nhận xóa chủ đề này khỏi Firebase?")) {
+    try {
+      await deleteDoc(doc(db, "hihi_custom_topics", id));
+      hihiLoadCustomTopicsList();
+    } catch(e) { alert(e.message); }
+  }
+};
+
+// --- 4. SHARED TOPIC POOL (57 GitHub Topics + 3000tv Oxford + Firestore Custom) ---
+window.hihiAllSharedTopics = [];
+
+window.hihiFetchAllTopics = async function() {
+  if (window.hihiAllSharedTopics.length > 0) return window.hihiAllSharedTopics;
+  const cached = sessionStorage.getItem("hihi_cached_topics");
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        window.hihiAllSharedTopics = parsed;
+        return window.hihiAllSharedTopics;
+      }
+    } catch(e) {}
+  }
+
+  const topics = [];
+
+  async function fetchManifestWithFallback(urls) {
+    for (const u of urls) {
+      try {
+        const res = await fetch(u, { cache: "no-cache" });
+        if (res.ok) return await res.json();
+      } catch(e) {}
+    }
+    return null;
+  }
+
+  // 1. Nạp 57 chủ đề từ vựng tiếng Anh giao tiếp từ tuvung (Thử nhiều nguồn mirror để không bao giờ lỗi)
+  try {
+    const tuvungManifestUrls = [
+      "./vocab_manifest.json",
+      "../tuvung/vocab_manifest.json",
+      "https://laterani.github.io/tuvung/vocab_manifest.json",
+      "https://raw.githubusercontent.com/laterani/tuvung/main/vocab_manifest.json"
+    ];
+    const manifest = await fetchManifestWithFallback(tuvungManifestUrls);
+    if (manifest && Array.isArray(manifest.topics)) {
+      for (const t of manifest.topics) {
+        const encodedFile = encodeURIComponent(t.file);
+        topics.push({
+          id: 'tuvung_' + t.file,
+          name: t.name,
+          file: t.file,
+          download_url: `https://raw.githubusercontent.com/laterani/tuvung/main/${encodedFile}`,
+          fallback_url: `https://laterani.github.io/tuvung/${encodedFile}`,
+          isCustom: false,
+          lang: 'en',
+          langName: 'Tiếng Anh',
+          flag: '🇺🇸',
+          category: '57 Chủ đề thông dụng'
+        });
+      }
+    }
+  } catch(e) {
+    console.warn("Lỗi nạp manifest tuvung:", e);
+  }
+
+  // 2. Nạp kho 3000 từ vựng Oxford (24 chữ cái A-Y) từ 3000tv
+  try {
+    const oxfordManifestUrls = [
+      "../3000tv/vocab_manifest.json",
+      "https://laterani.github.io/3000tv/vocab_manifest.json",
+      "https://raw.githubusercontent.com/laterani/3000tv/main/vocab_manifest.json"
+    ];
+    const manifest3000 = await fetchManifestWithFallback(oxfordManifestUrls);
+    if (manifest3000 && Array.isArray(manifest3000.letters)) {
+      for (const l of manifest3000.letters) {
+        const encodedFile = encodeURIComponent(l.file);
+        topics.push({
+          id: '3000tv_' + l.file,
+          name: `${l.name} (${l.wordCount || 0} từ)`,
+          file: l.file,
+          download_url: `https://raw.githubusercontent.com/laterani/3000tv/main/${encodedFile}`,
+          fallback_url: `https://laterani.github.io/3000tv/${encodedFile}`,
+          isCustom: false,
+          lang: 'en',
+          langName: 'Tiếng Anh',
+          flag: '🇺🇸',
+          category: 'Oxford 3000 từ'
+        });
+      }
+    }
+  } catch(e) {
+    console.warn("Lỗi nạp manifest 3000tv:", e);
+  }
+
+  // 3. Nạp 21 chủ đề từ vựng tiếng Indonesia từ kho indo
+  try {
+    const indoManifestUrls = [
+      "./vocab_manifest_indo.json",
+      "../indo/vocab_manifest.json",
+      "https://laterani.github.io/indo/vocab_manifest.json",
+      "https://raw.githubusercontent.com/laterani/indo/main/vocab_manifest.json"
+    ];
+    const manifestIndo = await fetchManifestWithFallback(indoManifestUrls);
+    if (manifestIndo && Array.isArray(manifestIndo.topics)) {
+      for (const t of manifestIndo.topics) {
+        const encodedFile = encodeURIComponent(t.file);
+        topics.push({
+          id: 'indo_' + t.file,
+          name: `🇮🇩 ${t.name} (${t.wordCount || 0} từ)`,
+          file: t.file,
+          download_url: `https://raw.githubusercontent.com/laterani/indo/main/${encodedFile}`,
+          fallback_url: `https://laterani.github.io/indo/${encodedFile}`,
+          isCustom: false,
+          lang: 'id',
+          langName: 'Tiếng Indo',
+          flag: '🇮🇩',
+          category: '21 Chủ đề Tiếng Indo'
+        });
+      }
+    }
+  } catch(e) {
+    console.warn("Lỗi nạp manifest indo:", e);
+  }
+
+  // 4. Nạp các chủ đề do Admin tạo trên Firestore (Hỗ trợ Đa Ngôn Ngữ)
+  try {
+    const snap = await getDocs(collection(db, "hihi_custom_topics"));
+    snap.forEach((d) => {
+      const dat = d.data();
+      const flag = dat.flag || (HIHI_LANGUAGES[dat.lang]?.flag) || "⭐";
+      const langName = dat.langName || (HIHI_LANGUAGES[dat.lang]?.name) || "Custom";
+      topics.unshift({
+        id: 'custom_' + d.id,
+        name: `${flag} ${dat.name} [${langName}]`,
+        lang: dat.lang || 'en',
+        langName: langName,
+        flag: flag,
+        words: dat.words,
+        isCustom: true,
+        category: `⭐ ${langName}`
+      });
+    });
+  } catch(e) {
+    console.warn("Lỗi nạp custom topics từ Firestore:", e);
+  }
+
+  window.hihiAllSharedTopics = topics;
+  try { sessionStorage.setItem("hihi_cached_topics", JSON.stringify(topics)); } catch(e) {}
+  return topics;
+};
+
+window.hihiCurrentPickerLang = 'all';
+
+window.hihiSetTopicPickerLang = function(lang, btnEl) {
+  window.hihiCurrentPickerLang = lang || 'all';
+  const bar = document.getElementById("hihiTopicLangFilterBar");
+  if (bar) {
+    bar.querySelectorAll(".hihi-topic-lang-pill").forEach(p => {
+      if (p.getAttribute("data-lang") === window.hihiCurrentPickerLang) {
+        p.classList.add("active");
+      } else {
+        p.classList.remove("active");
+      }
+    });
+  }
+  hihiFilterTopicList();
+};
+
+window.hihiOpenTopicPicker = async function(onSelectCallback, defaultLang) {
+  window.hihiOnTopicSelect = onSelectCallback;
+  const m = document.getElementById("hihiTopicPickerModal");
+  if (m) m.classList.add("active");
+  const container = document.getElementById("hihiTopicListContainer");
+  if (container) container.innerHTML = "<div style='text-align:center;padding:20px;color:#94a3b8;'><i class='fas fa-spinner fa-spin'></i> Đang tải danh sách chủ đề...</div>";
+
+  // Pre-select language filter pill
+  let targetLang = defaultLang;
+  if (targetLang && typeof LANG_NAME_TO_CODE !== 'undefined' && LANG_NAME_TO_CODE[targetLang]) {
+    targetLang = LANG_NAME_TO_CODE[targetLang];
+  }
+  window.hihiCurrentPickerLang = targetLang || 'all';
+
+  const bar = document.getElementById("hihiTopicLangFilterBar");
+  if (bar) {
+    bar.querySelectorAll(".hihi-topic-lang-pill").forEach(p => {
+      if (p.getAttribute("data-lang") === window.hihiCurrentPickerLang) {
+        p.classList.add("active");
+      } else {
+        p.classList.remove("active");
+      }
+    });
+  }
+
+  const topics = await window.hihiFetchAllTopics();
+  hihiFilterTopicList();
+};
+
+window.hihiCloseTopicPicker = function(e) {
+  if (e && e.target !== e.currentTarget && !e.target.classList.contains("hihi-suite-modal-close")) return;
+  const m = document.getElementById("hihiTopicPickerModal");
+  if (m) m.classList.remove("active");
+};
+
+function hihiRenderTopicCards(list) {
+  const container = document.getElementById("hihiTopicListContainer");
+  if (!container) return;
+  if (!list || list.length === 0) {
+    const langLabel = (window.hihiCurrentPickerLang && window.hihiCurrentPickerLang !== 'all') 
+      ? `cho ngôn ngữ này` : '';
+    container.innerHTML = `<div style='text-align:center;padding:24px 10px;color:var(--color-muted);font-weight:700;'>
+      <div style="font-size:1.5rem;margin-bottom:8px;">🔍</div>
+      Không tìm thấy chủ đề phù hợp ${langLabel}.
+      <div style="margin-top:10px;"><button type="button" onclick="hihiSetTopicPickerLang('all')" style="font-size:0.75rem;padding:6px 14px;border-radius:10px;background:var(--color-yellow);color:#1e1e1e;font-weight:800;border:2px solid var(--color-ink);cursor:pointer;">Xem tất cả chủ đề</button></div>
+    </div>`;
+    return;
+  }
+  container.innerHTML = list.map(t => {
+    const flag = t.flag || (HIHI_LANGUAGES[t.lang]?.flag) || '🇺🇸';
+    const langName = t.langName || (HIHI_LANGUAGES[t.lang]?.name) || 'Tiếng Anh';
+    return `
+    <div onclick="hihiSelectTopic(this.dataset.topicId)" data-topic-id="${escapeHtml(t.id)}" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--color-surface);border:2px solid var(--color-ink);box-shadow:var(--shadow-hard-xs);cursor:pointer;transition:transform 0.12s ease;">
+      <div>
+        <div style="font-weight:800;font-size:0.9rem;color:var(--color-ink);">${escapeHtml(t.name)}</div>
+        <div style="font-size:0.74rem;color:var(--color-muted);margin-top:4px;font-weight:700;">
+          <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--color-cyan);color:#1e1e1e;border:1.5px solid var(--color-ink);font-weight:800;margin-right:6px;">${escapeHtml(flag)} ${escapeHtml(langName)}</span>
+          <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--color-surface2);color:var(--color-ink);border:1.5px solid var(--color-ink);font-weight:700;margin-right:6px;">${escapeHtml(t.category || "Chủ đề")}</span>
+          ${t.isCustom ? "⭐ Tùy chỉnh" : "📚 Kho GitHub"}
+        </div>
+      </div>
+      <i class="fas fa-chevron-right" style="color:var(--color-ink);font-size:0.85rem;"></i>
+    </div>
+  `;}).join("");
+}
+
+window.hihiFilterTopicList = function() {
+  const kw = (document.getElementById("hihiTopicSearchInput")?.value || "").toLowerCase().trim();
+  const lang = window.hihiCurrentPickerLang || 'all';
+  const list = window.hihiAllSharedTopics || [];
+  const filtered = list.filter(t => {
+    const matchKw = !kw || (t.name && t.name.toLowerCase().includes(kw)) || (t.category && t.category.toLowerCase().includes(kw));
+    const topicLang = t.lang || 'en';
+    const matchLang = (lang === 'all') || (topicLang === lang);
+    return matchKw && matchLang;
+  });
+  hihiRenderTopicCards(filtered);
+};
+
+window.hihiSelectTopic = async function(topicId) {
+  const topic = window.hihiAllSharedTopics.find(t => t.id === topicId);
+  if (!topic) return;
+  let rawWords = [];
+  if (topic.isCustom && topic.words) {
+    rawWords = topic.words;
+  } else {
+    const fetchUrls = [topic.download_url, topic.fallback_url].filter(Boolean);
+    let loaded = false;
+    for (const url of fetchUrls) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          rawWords = data.words || (Array.isArray(data) ? data : []);
+          loaded = true;
+          break;
+        }
+      } catch(e) {}
+    }
+    if (!loaded || rawWords.length === 0) {
+      alert("Không thể tải từ vựng từ máy chủ. Vui lòng kiểm tra kết nối mạng!");
+      return;
+    }
+  }
+
+  const topicLang = topic.lang || "en";
+  const words = rawWords.map(item => {
+    const w = item.word || item.english || item.term || "";
+    const m = item.meaning || item.vietnamese || item.definition || "";
+    const p = item.phonetic || item.ipa || item.pronunciation || "";
+    const e = item.example || item.sentence || "";
+    return {
+      word: w,
+      meaning: m,
+      phonetic: p,
+      example: e,
+      english: w,
+      vietnamese: m,
+      ipa: p,
+      lang: item.lang || topicLang
+    };
+  });
+
+  hihiCloseTopicPicker();
+  if (typeof window.hihiOnTopicSelect === "function") {
+    window.hihiOnTopicSelect(topic.name, words, topicLang, topic);
+  }
+};
+</script>
+
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(err) {
+      console.log('SW registration skipped:', err);
+    });
+  });
+}
+</script>
+
+
+<script>
+// --- HERO SEARCH INPUT FILTER ---
+window.addEventListener('DOMContentLoaded', function() {
+  var searchInp = document.getElementById('hihiHeroSearchInput');
+  if (searchInp) {
+    searchInp.addEventListener('input', function(e) {
+      var mainEl = document.getElementById('hubMainContainer');
+      if (mainEl) mainEl.classList.remove('hub-entrance-active');
+      var q = (e.target.value || '').toLowerCase().trim();
+      var cards = document.querySelectorAll('.phiquiz-cards-grid .phiquiz-card');
+      cards.forEach(function(card) {
+        var text = (card.textContent || '').toLowerCase();
+        if (!q || text.includes(q)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>

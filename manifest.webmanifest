@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Laterano Hub",
-  "short_name": "Laterano",
-  "description": "Cổng ứng dụng học tập, sống đạo và tiện ích cá nhân Laterano Hub",
+  "name": "Laterani Hub",
+  "short_name": "Laterani",
+  "description": "Cổng ứng dụng học tập, sống đạo và tiện ích cá nhân Laterani Hub",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

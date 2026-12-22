@@ -131,25 +131,25 @@ async function runTests() {
     const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.webmanifest'), 'utf8'));
     const swSrc = fs.readFileSync(swPath, 'utf8');
     const noOldStudyCopy =
-      !html.includes('Laterano Study | App Học Tập') &&
+      !html.includes('Laterani Study | App Học Tập') && !/laterano/i.test(html) &&
       !html.includes('Học mỗi ngày') &&
       !html.includes('Hôm nay bạn muốn học gì?') &&
       !html.includes('Tổng Quan Nền Tảng') &&
-      !html.includes('Laterano Study Ecosystem');
+      !html.includes('Laterani Study Ecosystem');
     const hasPortalCopy =
-      html.includes('Laterano Hub') &&
-      html.includes('Không Gian Laterano Hub') &&
+      html.includes('Laterani Hub') &&
+      html.includes('Không Gian Laterani Hub') &&
       html.includes('Ngoại ngữ: Từ vựng, Chính tả &amp; Dịch') &&
       html.includes('Công giáo: Kinh Mân Côi &amp; Lịch 2027') &&
       html.includes('Tiện ích: Ghi chú, Bấm huyệt &amp; AI') &&
       html.includes('Đồng hành mỗi ngày') &&
       html.includes('Hôm nay bạn cần gì?') &&
-      manifest.name === 'Laterano Hub';
+      manifest.name === 'Laterani Hub';
     const catholicRosaryOk =
       !html.includes('thanh tịnh') &&
       html.includes('Lần hạt và nghe đọc kinh theo 4 mùa Vui, Sáng, Thương, Mừng (20 mầu nhiệm Mân Côi).');
     const noFakeStats = !html.includes('phiquiz-stars') && !html.includes('phiquiz-progress-wrap') && !html.includes('bar-fill');
-    const swUpdated = swSrc.includes('hihi-portal-v3.9-neobrutalism') && swSrc.includes('|lich|') && noFakeStats;
+    const swUpdated = swSrc.includes('hihi-portal-v3.10-neobrutalism') && swSrc.includes('|lich|') && noFakeStats;
     const passed = noOldStudyCopy && hasPortalCopy && catholicRosaryOk && swUpdated;
     recordResult(
       '9. Văn phong Portal đa năng & câu chữ Công giáo Kinh Mân Côi',

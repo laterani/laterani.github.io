@@ -146,8 +146,12 @@
     }
   }
 
+  function isSnowBlockingFlock() {
+    return Boolean(window.__lateraniFestiveState && window.__lateraniFestiveState.isSnowActive);
+  }
+
   function tick(now) {
-    if (!isAmbient || document.hidden || prefersReducedMotion() || isSmallViewport()) {
+    if (!isAmbient || document.hidden || prefersReducedMotion() || isSmallViewport() || isSnowBlockingFlock()) {
       rafId = null;
       return;
     }
@@ -171,7 +175,7 @@
   }
 
   function startAmbient() {
-    if (prefersReducedMotion() || isSmallViewport()) return;
+    if (prefersReducedMotion() || isSmallViewport() || isSnowBlockingFlock()) return;
     initContainer();
     isAmbient = true;
     if (agents.length === 0) {
@@ -222,7 +226,7 @@
         cancelAnimationFrame(rafId);
         rafId = null;
       }
-    } else if (isAmbient && !rafId && !prefersReducedMotion() && !isSmallViewport()) {
+    } else if (isAmbient && !rafId && !prefersReducedMotion() && !isSmallViewport() && !isSnowBlockingFlock()) {
       lastTime = performance.now();
       rafId = requestAnimationFrame(tick);
     }

@@ -1287,16 +1287,32 @@ body {
     if (mainEl) mainEl.classList.remove('hub-entrance-active');
   }
 
+  function isSnowEffectActive() {
+    return Boolean(window.__lateraniFestiveState && window.__lateraniFestiveState.isSnowActive);
+  }
+
   function scheduleAmbientFlock() {
     if (!window.__phiquizHubAmbientAllowed) return;
+    if (isSnowEffectActive()) {
+      if (window.__swarmRebuild) window.__swarmRebuild.stop(true);
+      return;
+    }
     var loadScript = function() {
+      if (!window.__phiquizHubAmbientAllowed || isSnowEffectActive()) {
+        if (window.__swarmRebuild) window.__swarmRebuild.stop(true);
+        return;
+      }
+      if (window.__swarmRebuild) {
+        window.__swarmRebuild.setAmbient(true);
+        return;
+      }
       if (document.getElementById('phiquiz-swarm-rebuild-script')) return;
       var s = document.createElement('script');
       s.id = 'phiquiz-swarm-rebuild-script';
       s.src = './swarm-rebuild.js';
       s.async = true;
       s.addEventListener('load', function() {
-        if (window.__swarmRebuild) {
+        if (window.__swarmRebuild && !isSnowEffectActive()) {
           window.__swarmRebuild.setAmbient(true);
         }
       });
@@ -1308,6 +1324,15 @@ body {
       setTimeout(loadScript, 150);
     }
   }
+
+  window.addEventListener('laterani:festive-change', function(e) {
+    var snowActive = Boolean(e && e.detail && e.detail.isSnowActive);
+    if (snowActive) {
+      if (window.__swarmRebuild) window.__swarmRebuild.stop(true);
+    } else if (window.__phiquizHubAmbientAllowed) {
+      scheduleAmbientFlock();
+    }
+  });
 
   window.addEventListener('DOMContentLoaded', function() {
     var mainEl = document.getElementById('hubMainContainer');

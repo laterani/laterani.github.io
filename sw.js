@@ -1,5 +1,5 @@
 // Laterani Study Portal - Root Service Worker (Scoped & Hardened)
-const CACHE_NAME = 'hihi-portal-v3.10-neobrutalism';
+const CACHE_NAME = 'hihi-portal-v3.11-neobrutalism';
 const CACHE_PREFIX = 'hihi-portal-';
 const STATIC_ASSETS = [
   './',
@@ -8,6 +8,7 @@ const STATIC_ASSETS = [
   './index.html',
   './hihi-phiquiz.css',
   './laterani-pwa.js',
+  './laterani-festive.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
